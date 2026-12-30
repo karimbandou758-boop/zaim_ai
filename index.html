@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="زعيم AI — موقع عربي يجمع أفضل أدوات وتطبيقات الذكاء الاصطناعي المجانية وحيلها: محادثة، صور، فيديو، صوت وتصميم، بروابط رسمية وشروحات واضحة.">
+<link rel="icon" href="data:,">
+<title>زعيم AI | أدوات وتطبيقات الذكاء الاصطناعي وحيلها</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf3f6;--bg2:#f4f0fb;--surface:#ffffff;--surface2:#f2f6f9;--ink:#17202b;--muted:#64707e;
+  --line:#e2e9ef;--teal:#0ea8c4;--teal2:#0b87a0;--purple:#7c3aed;--purplebg:#efe9fd;
+  --gold:#c9920e;--goldbg:#fdf3d7;--chip:#e6f5f8;--shadow:0 8px 26px rgba(23,32,43,.07);
+  --shadow2:0 14px 36px rgba(23,32,43,.13);--radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d141b;--bg2:#141126;--surface:#16202b;--surface2:#1c2937;--ink:#eef4f8;--muted:#9db0c0;--line:#263646;--purplebg:#2a1f4d;--goldbg:#2a2410;--chip:#0e2e38;--shadow:0 8px 26px rgba(0,0,0,.35);--shadow2:0 14px 36px rgba(0,0,0,.45)}
+}
+html[data-theme="dark"]{--bg:#0d141b;--bg2:#141126;--surface:#16202b;--surface2:#1c2937;--ink:#eef4f8;--muted:#9db0c0;--line:#263646;--purplebg:#2a1f4d;--goldbg:#2a2410;--chip:#0e2e38;--shadow:0 8px 26px rgba(0,0,0,.35);--shadow2:0 14px 36px rgba(0,0,0,.45)}
+html[data-theme="light"]{--bg:#edf3f6;--bg2:#f4f0fb;--surface:#fff;--surface2:#f2f6f9;--ink:#17202b;--muted:#64707e;--line:#e2e9ef;--purplebg:#efe9fd;--goldbg:#fdf3d7;--chip:#e6f5f8;--shadow:0 8px 26px rgba(23,32,43,.07);--shadow2:0 14px 36px rgba(23,32,43,.13)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Tajawal",system-ui,sans-serif;color:var(--ink);line-height:1.75;
+  background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Cairo","Tajawal",sans-serif;line-height:1.4}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+button,input{min-height:44px;font-family:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.topbar{position:sticky;top:10px;z-index:60;margin-top:10px}
+.topbar-in{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:10px;padding:8px 16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.logo-mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;
+  font-family:"Cairo";font-weight:900;font-size:1.35rem;background:linear-gradient(135deg,var(--teal),var(--purple))}
+.logo b{font-family:"Cairo";font-weight:900;font-size:1.22rem;display:block;line-height:1.15}
+.logo small{color:var(--muted);font-weight:700;font-size:.68rem;display:block;line-height:1.2}
+.live{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:.72rem;font-weight:700}
+.live i{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
+.nav-links{display:flex;gap:2px;margin-inline-start:auto}
+.nav-links a{text-decoration:none;font-weight:800;color:var(--muted);padding:9px 13px;border-radius:11px;font-size:.96rem;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);background:var(--surface2)}
+.nav-links a.on{background:var(--purplebg);color:var(--purple)}
+.icon-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:50%;
+  width:44px;height:44px;cursor:pointer;font-size:1.05rem;flex:none;display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--teal);color:var(--teal2)}
+@media(max-width:860px){.nav-links a.hide-m{display:none}.live{display:none}}
+@media(max-width:560px){.wrap{padding:0 10px}.topbar-in{padding:6px 8px;gap:4px}.logo small{display:none}.logo b{font-size:.95rem}
+  .logo{gap:6px}.logo-mark{width:34px;height:34px;font-size:1.1rem;border-radius:10px}
+  .nav-links{min-width:0}.nav-links a{padding:7px 5px;font-size:.8rem}
+  .nav-links a.on{display:none}.icon-btn{width:36px;height:36px;font-size:.92rem}}
+.hero{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:26px;
+  box-shadow:var(--shadow);padding:38px 34px 30px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px 240px at 92% -70px,rgba(14,168,196,.16),transparent 65%),
+             radial-gradient(460px 240px at 4% 115%,rgba(124,58,237,.14),transparent 65%)}
+.hero-in{position:relative}
+.welcome{color:var(--purple);font-weight:900;font-size:.92rem;display:flex;align-items:center;gap:8px}
+.welcome i{width:8px;height:8px;border-radius:50%;background:#f43f5e;display:inline-block}
+.hero h1{font-size:clamp(1.65rem,4.6vw,2.6rem);font-weight:900;margin:10px 0 8px;max-width:780px}
+.hero h1 .hl{color:var(--teal2)}
+.hero p.lead{color:var(--muted);font-size:clamp(1rem,2.4vw,1.13rem);max-width:760px;margin:0 0 22px}
+.searchbox{display:flex;gap:8px;max-width:620px;background:var(--surface2);border:1.5px solid var(--line);
+  border-radius:16px;padding:5px}
+.searchbox:focus-within{border-color:var(--teal)}
+.searchbox input{flex:1;border:0;background:transparent;color:var(--ink);font-size:1.05rem;padding:0 14px;min-width:0}
+.searchbox input:focus{outline:none}
+.searchbox button{border:0;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;
+  font-weight:900;border-radius:12px;padding:0 24px;cursor:pointer;font-size:1rem}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.quick button{background:var(--surface);border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:5px 16px;cursor:pointer;font-weight:800;min-height:40px}
+.quick button:hover{color:var(--teal2);border-color:var(--teal)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hstat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:8px 20px;text-align:center}
+.hstat b{font-family:"Cairo";font-size:1.3rem;display:block;line-height:1.25;color:var(--teal2)}
+.hstat span{color:var(--muted);font-size:.82rem;font-weight:700}
+@media(max-width:560px){.hero{padding:26px 18px 22px}}
+.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.feat{border-radius:20px;padding:20px;color:#fff;text-decoration:none;position:relative;overflow:hidden;
+  min-height:132px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow);transition:transform .18s}
+.feat:hover{transform:translateY(-3px)}
+.feat .ficon{position:absolute;top:14px;inset-inline-end:14px;width:52px;height:52px;border-radius:15px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;
+  font-family:"Cairo";font-weight:900;font-size:1.4rem}
+.feat small{font-weight:800;opacity:.85}
+.feat h3{margin:2px 0 0;font-size:1.18rem;font-weight:900;max-width:85%}
+.f1{background:linear-gradient(120deg,#0b87a0,#0ea8c4)}
+.f2{background:linear-gradient(120deg,#5b21b6,#7c3aed)}
+.f3{background:linear-gradient(120deg,#0f7a5c,#22b07d)}
+@media(max-width:760px){.featured{grid-template-columns:1fr}.feat{min-height:104px}}
+section{padding:44px 0 4px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px}
+.sec-head .kicker{color:var(--purple);font-weight:900;font-size:.88rem}
+.sec-head h2{font-size:clamp(1.45rem,3.6vw,2rem);font-weight:900;margin:0;display:flex;align-items:center;gap:14px}
+.wave{color:var(--teal);flex:none}
+.sec-head p{color:var(--muted);margin:4px 0 0;max-width:600px}
+.sec-chip{border:1px solid var(--line);background:var(--surface);color:var(--purple);font-weight:900;
+  border-radius:10px;padding:6px 16px;font-size:.88rem;flex:none}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
+  padding:7px 18px;font-weight:900;cursor:pointer}
+.filters button:hover{color:var(--teal2);border-color:var(--teal)}
+.filters button.on{background:linear-gradient(135deg,var(--teal),var(--purple));border-color:transparent;color:#fff}
+.count{color:var(--muted);font-weight:700;margin:12px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:22px 16px 18px;text-align:center;cursor:pointer;position:relative;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:var(--teal)}
+.app-icon{width:76px;height:76px;border-radius:21px;margin:0 auto 14px;display:grid;place-items:center;color:#fff;
+  font-family:"Cairo";font-weight:900;font-size:2rem;box-shadow:0 10px 22px rgba(23,32,43,.18)}
+.card h3{margin:0;font-size:1.02rem;font-weight:800;line-height:1.55;min-height:3.1em}
+.card .cat{color:var(--muted);font-size:.83rem;font-weight:700;margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.badge{background:var(--chip);color:var(--teal2);border-radius:999px;padding:1px 11px;font-size:.76rem;font-weight:900}
+.badge.free{background:var(--goldbg);color:var(--gold)}
+.fav{position:absolute;top:10px;inset-inline-start:10px;border:1px solid var(--line);background:var(--surface2);
+  border-radius:11px;width:40px;height:40px;min-height:40px;cursor:pointer;font-size:1rem;color:var(--muted);display:grid;place-items:center}
+.fav.on{color:#e0245e;border-color:#e0245e}
+.empty{display:none;text-align:center;padding:44px 16px;color:var(--muted);background:var(--surface);
+  border:1px dashed var(--line);border-radius:var(--radius)}
+.empty.show{display:block}
+.note{font-size:.86rem;color:var(--muted);margin-top:16px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:980px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.pgrid{grid-template-columns:1fr}}
+.prompt{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.prompt .for{color:var(--purple);font-weight:900;font-size:.85rem}
+.prompt h3{margin:2px 0 4px;font-size:1.12rem;font-weight:800}
+.prompt code{display:block;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:13px;
+  font-family:"Tajawal";font-size:.94rem;color:var(--ink);margin:12px 0;white-space:pre-wrap;line-height:1.8}
+.copy{width:100%;border:0;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-weight:900;
+  border-radius:12px;cursor:pointer;font-size:1rem}
+.copy.done{background:var(--gold);color:#241a02}
+.about{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.about h2{margin:0 0 8px;font-size:1.5rem;font-weight:900}
+.about p{color:var(--muted);margin:0 0 10px;max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;padding:14px 0;min-height:44px}
+details p{color:var(--muted);margin:0 0 16px}
+footer{margin-top:56px;padding:0 0 34px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:14px}
+.foot-links a,.foot-links button{color:var(--teal2);text-decoration:none;font-weight:800;background:none;border:0;
+  cursor:pointer;font-size:.96rem;padding:6px 0;min-height:40px}
+.foot-links a:hover,.foot-links button:hover{text-decoration:underline}
+.foot-line{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-wrap:wrap;gap:10px;
+  justify-content:space-between;align-items:center;color:var(--muted)}
+.foot-line b{color:var(--ink)}
+.social{display:flex;gap:16px;font-weight:800}
+.to-top{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline-end:18px;width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:1.2rem;
+  background:linear-gradient(135deg,var(--teal),var(--purple));box-shadow:var(--shadow2);z-index:55;display:none}
+.to-top.show{display:block}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(10,16,24,.55);backdrop-filter:blur(4px)}
+.modal.show{display:flex}
+.sheet{background:var(--surface);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;
+  border-radius:24px 24px 0 0;padding:26px 24px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.modal{align-items:center;padding:20px}.sheet{border-radius:24px}}
+.sheet .app-icon{margin:0 0 12px}
+.sheet h3{margin:0 0 2px;font-size:1.4rem;font-weight:900}
+.sheet .cat{color:var(--muted);font-weight:700}
+.sheet p{color:var(--muted)}
+.sheet .free-box{background:var(--goldbg);border:1px solid var(--gold);border-radius:14px;padding:12px 16px;font-weight:700}
+.sheet .free-box b{color:var(--gold)}
+.visit{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;text-decoration:none;
+  background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff;font-weight:900;border-radius:14px;
+  padding:14px;min-height:52px;font-size:1.05rem}
+.close-x{float:inline-start;border:1px solid var(--line);background:var(--surface2);color:var(--ink);
+  width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:1.1rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="top">
+<div class="wrap topbar">
+  <header class="topbar-in">
+    <a class="logo" href="#top" aria-label="زعيم AI — الرئيسية">
+      <span class="logo-mark">ز</span>
+      <span><b>زعيم AI</b><small>أدوات وتطبيقات ذكاء اصطناعي</small></span>
+    </a>
+    <span class="live"><i></i> محدّث الآن</span>
+    <nav class="nav-links" aria-label="أقسام الموقع">
+      <a href="#top" class="on">الرئيسية</a>
+      <a href="#tools">الأدوات</a>
+      <a href="#tricks">الحيل</a>
+      <a href="#about" class="hide-m">من نحن</a>
+      <a href="#faq" class="hide-m">الأسئلة</a>
+    </nav>
+    <button class="icon-btn" id="searchBtn" aria-label="بحث">🔍</button>
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل المظهر">🌙</button>
+  </header>
+</div>
+<main class="wrap">
+  <div class="hero"><div class="hero-in">
+    <span class="welcome"><i></i> مرحبًا بك في زعيم AI</span>
+    <h1>زعيم AI — <span class="hl">أدوات وتطبيقات</span> الذكاء الاصطناعي وحيلها</h1>
+    <p class="lead">موقع عربي يجمع لك أقوى أدوات وتطبيقات الذكاء الاصطناعي المجانية في مكان واحد: محادثة وكتابة، توليد صور وفيديو، تعليق صوتي وتصميم، مع شرح واضح لكل أداة وحدّها المجاني ورابطها الرسمي.</p>
+    <form class="searchbox" id="searchForm">
+      <input id="searchInput" type="search" placeholder="ابحث عن أداة: فيديو، صوت، صورة…" aria-label="ابحث عن أداة">
+      <button type="submit">ابحث</button>
+    </form>
+    <div class="quick">
+      <button data-q="فيديو">فيديو</button><button data-q="صورة">صور</button>
+      <button data-q="صوت">صوت</button><button data-q="كتابة">كتابة</button>
+      <button data-q="مجاني">مجاني</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b id="statTools">28</b><span>أداة وتطبيق</span></div>
+      <div class="hstat"><b>5</b><span>أقسام</span></div>
+      <div class="hstat"><b>6</b><span>حيل وبرومبتات</span></div>
+      <div class="hstat"><b>100%</b><span>روابط رسمية</span></div>
+    </div>
+  </div></div>
+
+  <div class="featured" aria-label="أدوات مميزة">
+    <a class="feat f1" href="https://flow.google.com/" target="_blank" rel="noopener">
+      <span class="ficon">F</span><small>فيديو بالذكاء الاصطناعي</small>
+      <h3>Google Flow: فيديو سينمائي من جملة واحدة</h3></a>
+    <a class="feat f2" href="https://gemini.google.com" target="_blank" rel="noopener">
+      <span class="ficon">G</span><small>مساعد Google الذكي</small>
+      <h3>Gemini: كتابة وصور وبحث معمّق مجانًا</h3></a>
+    <a class="feat f3" href="https://chatgpt.com/" target="_blank" rel="noopener">
+      <span class="ficon">C</span><small>الأشهر عالميًا</small>
+      <h3>ChatGPT: محادثة وكتابة وتحليل ملفات</h3></a>
+  </div>
+
+  <section id="latest">
+    <div class="sec-head">
+      <div><span class="kicker">جديد الموقع</span>
+        <h2>أحدث الأدوات <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2></div>
+      <span class="sec-chip">الأحدث</span>
+    </div>
+    <div class="grid" id="latestGrid"></div>
+  </section>
+
+  <section id="tools">
+    <div class="sec-head">
+      <div><span class="kicker">الدليل الكامل</span>
+        <h2>كل الأدوات والتطبيقات <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2>
+        <p>اختر قسمًا للتصفية أو ابحث بالاسم. اضغط على أي بطاقة لقراءة شرح الأداة وحدّها المجاني قبل فتحها.</p></div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty"><h3>لا توجد أداة مطابقة</h3>
+      <p>جرّب كلمة أخرى مثل: فيديو، صورة، صوت، عرض تقديمي.</p></div>
+    <p class="note">حدود الخطط المجانية كما رُوجعت في ديسمبر 2026، وقد تتغير من الشركة — تأكد دائمًا من صفحة الأداة الرسمية قبل أي دفع.</p>
+  </section>
+
+  <section id="tricks">
+    <div class="sec-head">
+      <div><span class="kicker">حيل جاهزة</span>
+        <h2>برومبتات تنسخها وتستعملها الآن <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2>
+        <p>غيّر ما بين القوسين [ ] فقط، والصق البرومبت في الأداة المناسبة.</p></div>
+      <span class="sec-chip">انسخ والصق</span>
+    </div>
+    <div class="pgrid" id="prompts"></div>
+  </section>
+
+  <section id="about">
+    <div class="about">
+      <span style="color:var(--purple);font-weight:900">عن الموقع</span>
+      <h2>ما هو زعيم AI؟</h2>
+      <p>زعيم AI دليل عربي مستقل لأدوات وتطبيقات الذكاء الاصطناعي. نجرّب الأدوات ونختار الأقوى والأسهل على الهاتف، ونشرح كل أداة بلغة بسيطة: ماذا تفعل، ما حدّها المجاني، ولمن تصلح، مع رابطها الرسمي فقط.</p>
+      <p>هدفنا أن يصل أي مستخدم عربي إلى الأداة الصحيحة في ثوانٍ، دون ضياع بين المواقع المزيفة أو الوعود المبالغ فيها.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><div><span class="kicker">أسئلة</span><h2>أسئلة شائعة</h2></div></div>
+    <details><summary>هل الأدوات في الدليل مجانية فعلًا؟</summary><p>كل أداة هنا لها خطة مجانية حقيقية بلا بطاقة بنكية. بعضها يحدّ الاستعمال اليومي أو الشهري، وكتبنا الحد المجاني في شرح كل أداة. الميزات الأقوى غالبًا في الخطط المدفوعة.</p></details>
+    <details><summary>هل أستطيع استعمالها من الهاتف فقط؟</summary><p>نعم. كل الأدوات تعمل من متصفح الهاتف، وأغلبها له تطبيق رسمي. ابدأ بـ Gemini وCapCut وCanva فهي الأسهل على الهاتف.</p></details>
+    <details><summary>هل الروابط آمنة؟</summary><p>كل الروابط تقود إلى المواقع الرسمية للشركات المطوّرة للأدوات. لا نرفع ملفات ولا نطلب كلمات مرور، وتسجيل الدخول يكون دائمًا في موقع الأداة نفسها.</p></details>
+    <details><summary>كيف أختار الأداة المناسبة لي؟</summary><p>حدّد مهمتك أولًا: كتابة، صورة، فيديو أو صوت، ثم صفِّ الدليل حسب القسم. اقرأ شرح الأداة وحدّها المجاني، وجرّب أداتين وقارن النتيجة قبل الاشتراك في أي خطة مدفوعة.</p></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="روابط الموقع">
+    <a href="#about">عن الموقع</a>
+    <button data-page="privacy">سياسة الخصوصية</button>
+    <button data-page="terms">اتفاقية الاستخدام</button>
+    <a href="#faq">اتصل بنا</a>
+  </nav>
+  <div class="foot-line">
+    <span><b>زعيم AI</b> — أفضل موقع عربي لأدوات وتطبيقات الذكاء الاصطناعي المجانية وحيلها.</span>
+    <span class="social"><span>Facebook</span><span>Telegram</span><span>Youtube</span><span>X</span></span>
+  </div>
+  <p class="note">الروابط تقود إلى المواقع الرسمية للأدوات. حدود الخطط المجانية رُوجعت في ديسمبر 2026 وقد تتغير.</p>
+</div></footer>
+
+<button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+var TOOLS=[
+{name:"ChatGPT",title:"ChatGPT: محادثة وكتابة بالذكاء الاصطناعي",cat:"محادثة وكتابة",c1:"#0f7a5c",c2:"#22b07d",url:"https://chatgpt.com/",desc:"المساعد الأشهر عالميًا: كتابة، أفكار، تلخيص، تحليل ملفات وصور، وبحث في الويب، بلغة عربية ممتازة.",free:"محادثات نصية يومية واسعة، والصور والملفات محدودة",tags:["الأشهر","كتابة"],kw:"محادثة كتابة نص بحث ملفات صورة"},
+{name:"Gemini",title:"Gemini: مساعد Google للكتابة والصور",cat:"محادثة وكتابة",c1:"#2b5cff",c2:"#7c3aed",url:"https://gemini.google.com",desc:"مساعد Google الذكي: كتابة وتحرير صور وبحث معمّق، مرتبط بحسابك في Google ويعمل من الهاتف بسهولة.",free:"خطة مجانية بحساب Google، والحد يتجدد دوريًا",tags:["Google","صور"],kw:"محادثة كتابة صورة بحث غوغل"},
+{name:"Claude",title:"Claude: كتابة طبيعية ونصوص طويلة",cat:"محادثة وكتابة",c1:"#c25e3a",c2:"#e08a5a",url:"https://claude.ai/",desc:"الأقوى في الكتابة الطبيعية والنصوص الطويلة وتحليل المستندات والبرمجة، بأسلوب قريب من البشر.",free:"حصة مجانية تتجدد كل 5 ساعات تقريبًا",tags:["كتابة طويلة","مستندات"],kw:"كتابة مقالات مستندات برمجة"},
+{name:"DeepSeek",title:"DeepSeek: محادثة مجانية قوية بالكامل",cat:"محادثة وكتابة",c1:"#3a4fd8",c2:"#6a7df0",url:"https://chat.deepseek.com/",desc:"محادثة مجانية قوية في التفكير والرياضيات والبرمجة، بلا اشتراك مدفوع للمحادثة الأساسية.",free:"المحادثة مجانية بالكامل مع حدود يومية",tags:["مجاني","برمجة"],kw:"محادثة برمجة تفكير مجاني"},
+{name:"Copilot",title:"Copilot: مساعد Microsoft داخل ويندوز",cat:"محادثة وكتابة",c1:"#0e7c86",c2:"#2bb3c0",url:"https://copilot.microsoft.com",desc:"مساعد Microsoft للمحادثة والكتابة وتوليد الصور، مدمج في ويندوز ومتصفح Edge.",free:"خطة مجانية بحساب Microsoft",tags:["Microsoft","صور"],kw:"محادثة كتابة صورة ويندوز"},
+{name:"Grok",title:"Grok: ذكاء X بمعلومات لحظية",cat:"محادثة وكتابة",c1:"#111111",c2:"#444444",url:"https://grok.com",desc:"مساعد منصة X: إجابات سريعة مرتبطة بأحدث المنشورات والأخبار، مع توليد صور.",free:"استعمال مجاني محدود يوميًا",tags:["أخبار","صور"],kw:"محادثة أخبار صورة"},
+{name:"Perplexity",title:"Perplexity: بحث ذكي مع المصادر",cat:"بحث ودراسة",c1:"#0e7c86",c2:"#14b8a6",url:"https://www.perplexity.ai/",desc:"محرك بحث ذكي يجيبك مع روابط المصادر، مثالي للتحقق من المعلومات قبل نشرها.",free:"بحث أساسي مجاني، والبحث المعمّق محدود يوميًا",tags:["بحث","مصادر"],kw:"بحث مصادر معلومات تحقق"},
+{name:"Gemini Notebook",title:"Gemini Notebook: اسأل ملفاتك وPDF",cat:"بحث ودراسة",c1:"#7a4fd0",c2:"#a678f0",url:"https://notebook.google.com",desc:"ارفع ملفاتك وPDF واسأل عنها فقط — يجيب من مصادرك أنت مع ملخصات صوتية للمذاكرة.",free:"حتى 50 مصدرًا في كل دفتر",tags:["دراسة","PDF"],kw:"دراسة ملفات pdf تلخيص بحث"},
+{name:"DeepL",title:"DeepL: ترجمة احترافية دقيقة",cat:"بحث ودراسة",c1:"#0f2a5c",c2:"#2b5cff",url:"https://www.deepl.com/translator",desc:"من أدق أدوات الترجمة في العالم، خاصة للنصوص الرسمية والدراسية، مع دعم العربية.",free:"ترجمة نصوص مجانية بحدود يومية",tags:["ترجمة","دراسة"],kw:"ترجمة لغة دراسة نص"},
+{name:"QuillBot",title:"QuillBot: إعادة صياغة النصوص",cat:"بحث ودراسة",c1:"#0f7a5c",c2:"#35d99a",url:"https://quillbot.com",desc:"أعد صياغة أي نص بأسلوب مختلف، مع تلخيص وتصحيح قواعد، مفيد للطلاب والكتّاب.",free:"خطة مجانية بحدود على طول النص",tags:["صياغة","تلخيص"],kw:"صياغة كتابة تلخيص دراسة"},
+{name:"Leonardo AI",title:"Leonardo AI: صور احترافية للشخصيات",cat:"صور وتصميم",c1:"#9333c9",c2:"#c65df0",url:"https://leonardo.ai/",desc:"توليد صور احترافية للشخصيات والمنتجات والقصص، مع تحكم كبير في الأسلوب والتفاصيل.",free:"150 نقطة سريعة تتجدد كل يوم",tags:["صور","شخصيات"],kw:"صورة رسم شخصية منتج"},
+{name:"Ideogram",title:"Ideogram: نص واضح داخل الصورة",cat:"صور وتصميم",c1:"#e0245e",c2:"#f06292",url:"https://ideogram.ai/",desc:"الأفضل في كتابة النصوص داخل الصورة: ملصقات وشعارات وصور مصغّرة بعنوان واضح مقروء.",free:"رصيد مجاني محدود، تحقق من الخطة الحالية",tags:["ملصقات","شعارات"],kw:"صورة ملصق شعار عنوان مصغرة"},
+{name:"Canva",title:"Canva: تصميم منشورات وعروض جاهزة",cat:"صور وتصميم",c1:"#00a4c9",c2:"#7c3aed",url:"https://www.canva.com/",desc:"تصميم منشورات وعروض وشعارات بقوالب جاهزة وأدوات ذكاء اصطناعي مدمجة، من الهاتف مباشرة.",free:"خطة مجانية بقوالب وأدوات أساسية",tags:["تصميم","قوالب"],kw:"تصميم منشور عرض شعار صورة"},
+{name:"Gamma",title:"Gamma: عرض تقديمي من جملة واحدة",cat:"صور وتصميم",c1:"#5b5bd6",c2:"#8b8bf0",url:"https://gamma.app/",desc:"حوّل جملة واحدة إلى عرض تقديمي كامل مصمّم، وصدّره PowerPoint أو PDF.",free:"400 نقطة عند التسجيل، لا تتجدد",tags:["عروض","PowerPoint"],kw:"عرض تقديمي شرائح بوربوينت"},
+{name:"Firefly",title:"Adobe Firefly: صور آمنة تجاريًا",cat:"صور وتصميم",c1:"#d6336c",c2:"#f59e0b",url:"https://firefly.adobe.com",desc:"مولّد صور Adobe الرسمي: نتائج نظيفة وآمنة للاستعمال التجاري، مع تعبئة ذكية للصور.",free:"نقاط مجانية شهرية بحساب Adobe",tags:["Adobe","صور"],kw:"صورة تصميم ادوبي"},
+{name:"Bing Image Creator",title:"Bing Image Creator: صور مجانية من Microsoft",cat:"صور وتصميم",c1:"#0b87a0",c2:"#22b07d",url:"https://www.bing.com/images/create",desc:"توليد صور مجاني بنموذج DALL·E من Microsoft، بحسابك العادي ودون دفع.",free:"توليد مجاني مع سرعة أبطأ بعد نفاد النقاط",tags:["مجاني","صور"],kw:"صورة مجاني رسم"},
+{name:"Remove.bg",title:"Remove.bg: إزالة خلفية الصورة بضغطة",cat:"صور وتصميم",c1:"#444444",c2:"#888888",url:"https://www.remove.bg",desc:"احذف خلفية أي صورة في ثوانٍ وبدقة عالية، مثالي لصور المنتجات والصور الشخصية.",free:"معاينة مجانية، والدقة الكاملة مدفوعة",tags:["خلفية","منتجات"],kw:"صورة خلفية حذف منتج"},
+{name:"Photopea",title:"Photopea: فوتوشوب مجاني في المتصفح",cat:"صور وتصميم",c1:"#0e7c86",c2:"#0ea8c4",url:"https://www.photopea.com",desc:"محرر صور احترافي كامل يعمل في المتصفح بلا تثبيت، يفتح ملفات PSD ويشبه فوتوشوب.",free:"مجاني بالكامل مع إعلانات",tags:["تحرير","مجاني"],kw:"صورة تحرير فوتوشوب تصميم"},
+{name:"Google Flow",title:"Google Flow: فيديو سينمائي من وصف",cat:"فيديو",c1:"#0f7a5c",c2:"#0ea8c4",url:"https://flow.google.com/",desc:"فيديو سينمائي من وصف نصي مع صوت وحوار، بمشاهد متسلسلة وشخصيات ثابتة — مثالي للشورتات.",free:"50 نقطة كل يوم بحساب Google",tags:["فيديو","شورتات"],kw:"فيديو شورت قصة مشهد صوت"},
+{name:"Kling AI",title:"Kling AI: فيديو واقعي بحركة سلسة",cat:"فيديو",c1:"#b8860b",c2:"#f2c14e",url:"https://kling.ai/",desc:"من أقوى مولّدات الفيديو الواقعية: حركة سلسة وصوت مدمج ومقاطع أطول من المنافسين.",free:"خطة أساسية مجانية للتجربة بعلامة مائية",tags:["فيديو واقعي","حركة"],kw:"فيديو واقعي حركة مشهد"},
+{name:"Runway",title:"Runway: استوديو فيديو احترافي",cat:"فيديو",c1:"#22283d",c2:"#4a5578",url:"https://runway.com/",desc:"استوديو فيديو احترافي: توليد وتحرير وتحويل المقاطع بأدوات سينمائية متقدمة.",free:"125 نقطة مرة واحدة للتجربة",tags:["فيديو","تحرير"],kw:"فيديو تحرير سينمائي"},
+{name:"Luma Dream Machine",title:"Luma: تحريك الصور إلى فيديو",cat:"فيديو",c1:"#5b21b6",c2:"#9333c9",url:"https://lumalabs.ai/dream-machine",desc:"حوّل صورة ثابتة إلى مقطع فيديو متحرك، أو ولّد مشهدًا كاملًا من وصف نصي.",free:"خطة مجانية محدودة شهريًا",tags:["تحريك","فيديو"],kw:"فيديو صورة تحريك مشهد"},
+{name:"Hailuo AI",title:"Hailuo AI: فيديو مجاني من MiniMax",cat:"فيديو",c1:"#e0245e",c2:"#7c3aed",url:"https://hailuoai.video",desc:"مولّد فيديو قوي بخطة مجانية سخية، نتائج واقعية وحركة شخصيات ممتازة.",free:"نقاط مجانية يومية للحسابات الجديدة",tags:["فيديو","مجاني"],kw:"فيديو مجاني مشهد حركة"},
+{name:"CapCut",title:"CapCut: مونتاج الشورتات من الهاتف",cat:"فيديو",c1:"#111111",c2:"#333333",url:"https://www.capcut.com/",desc:"مونتاج الشورتات من الهاتف: ترجمة تلقائية، إزالة خلفية، قوالب رائجة ومؤثرات جاهزة.",free:"مجاني بميزات ذكاء اصطناعي أساسية",tags:["مونتاج","هاتف"],kw:"مونتاج فيديو ترجمة شورت هاتف"},
+{name:"HeyGen",title:"HeyGen: مذيع افتراضي يتكلم عنك",cat:"فيديو",c1:"#7c3aed",c2:"#0ea8c4",url:"https://www.heygen.com",desc:"اصنع فيديو بشخصية افتراضية تتكلم بنصك بعدة لغات، مع دبلجة وترجمة تلقائية.",free:"دقائق مجانية محدودة شهريًا",tags:["دبلجة","مذيع"],kw:"فيديو دبلجة صوت مذيع"},
+{name:"ElevenLabs",title:"ElevenLabs: تعليق صوتي واقعي جدًا",cat:"صوت وموسيقى",c1:"#333333",c2:"#666666",url:"https://elevenlabs.io/",desc:"تعليق صوتي واقعي جدًا بعشرات اللغات ومنها العربية، مع دبلجة واستنساخ صوتك.",free:"10,000 نقطة شهريًا (نحو 10 دقائق صوت)",tags:["تعليق صوتي","دبلجة"],kw:"صوت تعليق دبلجة نطق"},
+{name:"Suno",title:"Suno: أغنية كاملة من وصف واحد",cat:"صوت وموسيقى",c1:"#d6336c",c2:"#f06292",url:"https://suno.com/",desc:"اصنع أغنية كاملة بالغناء والموسيقى من وصف أو كلمات تكتبها أنت، بأي أسلوب تريده.",free:"50 نقطة يوميًا (نحو 10 أغانٍ) لاستعمال شخصي",tags:["أغاني","موسيقى"],kw:"موسيقى أغنية صوت لحن"},
+{name:"Udio",title:"Udio: موسيقى احترافية بالذكاء الاصطناعي",cat:"صوت وموسيقى",c1:"#5b21b6",c2:"#0ea8c4",url:"https://www.udio.com",desc:"توليد أغانٍ ومقاطع موسيقية بجودة استوديو، مع تحكم في الكلمات والأسلوب والإيقاع.",free:"رصيد مجاني شهري محدود",tags:["موسيقى","أغاني"],kw:"موسيقى أغنية لحن صوت"}
+];
+var PROMPTS=[
+{title:"شورت قصة فيروسي",tool:"لـ ChatGPT أو Claude",text:"اكتب سكربت شورت 35 ثانية عن [موضوع القصة]. ابدأ بهوك صادم في أول 3 ثوانٍ، تصعيد سريع، ونهاية بمفاجأة ذكية. قسّمه إلى 6 مشاهد، ولكل مشهد: جملة التعليق الصوتي + وصف الصورة بالإنجليزية."},
+{title:"مشهد فيديو سينمائي",tool:"لـ Google Flow أو Kling",text:"Cinematic vertical 9:16 shot: [الشخصية] in [المكان], [الحركة], dramatic golden light, slow camera push-in, photorealistic, 2D anime style, no text, no watermark."},
+{title:"صورة مصغّرة تجذب النقر",tool:"لـ Ideogram أو Leonardo",text:"YouTube thumbnail, shocked young man pointing at [الشيء المفاجئ], huge bold Arabic text \"[العنوان القصير]\", bright contrasting colors, exaggerated expression, clean background, 16:9."},
+{title:"إعلان منتج يبيع",tool:"لـ ChatGPT أو Gemini",text:"اكتب إعلانًا قصيرًا لمنتج [اسم المنتج] موجهًا لـ[الزبائن]. ابدأ بمشكلتهم، اعرض الحل في سطرين، واختم بدعوة واحدة واضحة للشراء. أسلوب بسيط قريب من الناس، بلا مبالغة."},
+{title:"عرض تقديمي في دقيقة",tool:"لـ Gamma",text:"عرض تقديمي من 8 شرائح عن [الموضوع] موجه لـ[الجمهور]: مشكلة، حل، 3 فوائد، مثال واقعي، وخاتمة بدعوة لاتخاذ إجراء. لغة عربية بسيطة وعناوين قصيرة."},
+{title:"موقع إلكتروني كامل",tool:"لـ Claude أو DeepSeek",text:"ابنِ صفحة موقع واحدة بالعربية RTL لنشاط [نوع النشاط]: عنوان رئيسي قوي، الخدمات مع الأسعار، آراء زبائن، وزر واتساب. HTML وCSS وJavaScript في ملف واحد، متجاوب مع الهاتف."}
+];
+var CATS=["الكل","محادثة وكتابة","صور وتصميم","فيديو","صوت وموسيقى","بحث ودراسة","❤ المفضلة"];
+var state={cat:"الكل",q:"",favs:{}};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function cardHTML(t){
+  var fav=state.favs[t.name]?" on":"";
+  return '<article class="card" data-open="'+esc(t.name)+'" tabindex="0" role="button" aria-label="شرح '+esc(t.name)+'">'+
+    '<button class="fav'+fav+'" data-fav="'+esc(t.name)+'" aria-label="حفظ '+esc(t.name)+' في المفضلة">❤</button>'+
+    '<div class="app-icon" style="background:linear-gradient(135deg,'+t.c1+','+t.c2+')">'+esc(t.name.charAt(0))+'</div>'+
+    '<h3>'+esc(t.title)+'</h3><div class="cat">'+esc(t.cat)+'</div>'+
+    '<div class="badges">'+t.tags.map(function(x){return '<span class="badge">'+esc(x)+'</span>'}).join("")+
+    '<span class="badge free">خطة مجانية</span></div></article>';
+}
+function bindCards(scope){
+  scope.querySelectorAll("[data-fav]").forEach(function(b){
+    b.onclick=function(e){e.stopPropagation();var n=b.getAttribute("data-fav");
+      state.favs[n]=!state.favs[n];render();renderLatest();};
+  });
+  scope.querySelectorAll("[data-open]").forEach(function(c){
+    function open(){openTool(c.getAttribute("data-open"))}
+    c.onclick=open;
+    c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}};
+  });
+}
+var filtersEl=document.getElementById("filters");
+CATS.forEach(function(c){
+  var b=document.createElement("button");b.textContent=c;
+  if(c===state.cat)b.className="on";
+  b.onclick=function(){state.cat=c;state.q="";document.getElementById("searchInput").value="";
+    filtersEl.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.textContent===c)});
+    render();};
+  filtersEl.appendChild(b);
+});
+function render(){
+  var q=state.q.trim();
+  var list=TOOLS.filter(function(t){
+    if(state.cat==="❤ المفضلة"&&!state.favs[t.name])return false;
+    if(state.cat!=="الكل"&&state.cat!=="❤ المفضلة"&&t.cat!==state.cat)return false;
+    if(q){var hay=(t.name+" "+t.title+" "+t.cat+" "+t.desc+" "+t.kw+" "+t.tags.join(" ")+" مجاني خطة مجانية").toLowerCase();
+      if(hay.indexOf(q.toLowerCase())===-1)return false;}
+    return true;
+  });
+  document.getElementById("count").textContent="عرض "+list.length+" من "+TOOLS.length+" أداة وتطبيق";
+  document.getElementById("empty").classList.toggle("show",list.length===0);
+  var grid=document.getElementById("grid");
+  grid.innerHTML=list.map(cardHTML).join("");
+  bindCards(grid);
+}
+function renderLatest(){
+  var latest=[TOOLS[18],TOOLS[1],TOOLS[10],TOOLS[25],TOOLS[22],TOOLS[12],TOOLS[0],TOOLS[13]];
+  var el=document.getElementById("latestGrid");
+  el.innerHTML=latest.map(cardHTML).join("");
+  bindCards(el);
+}
+render();renderLatest();
+document.getElementById("statTools").textContent=TOOLS.length;
+var input=document.getElementById("searchInput");
+input.addEventListener("input",function(){state.q=input.value;render();});
+document.getElementById("searchForm").addEventListener("submit",function(e){
+  e.preventDefault();state.q=input.value;render();
+  document.getElementById("tools").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("searchBtn").onclick=function(){
+  window.scrollTo({top:0,behavior:"smooth"});
+  setTimeout(function(){input.focus()},450);
+};
+document.querySelectorAll(".quick button").forEach(function(b){
+  b.onclick=function(){input.value=b.getAttribute("data-q");state.q=input.value;state.cat="الكل";
+    filtersEl.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x.textContent==="الكل")});render();
+    document.getElementById("tools").scrollIntoView({behavior:"smooth"});};
+});
+var modal=document.getElementById("modal"),sheet=document.getElementById("sheet");
+function showSheet(html){sheet.innerHTML=html;modal.classList.add("show");
+  sheet.querySelector(".close-x").onclick=closeSheet;}
+function closeSheet(){modal.classList.remove("show")}
+modal.addEventListener("click",function(e){if(e.target===modal)closeSheet();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();});
+function openTool(name){
+  var t=null;TOOLS.forEach(function(x){if(x.name===name)t=x;});
+  if(!t)return;
+  showSheet(
+    '<button class="close-x" aria-label="إغلاق">✕</button>'+
+    '<div class="app-icon" style="background:linear-gradient(135deg,'+t.c1+','+t.c2+')">'+esc(t.name.charAt(0))+'</div>'+
+    '<h3 id="sheetTitle">'+esc(t.title)+'</h3><div class="cat">'+esc(t.cat)+'</div>'+
+    '<p>'+esc(t.desc)+'</p>'+
+    '<div class="badges" style="justify-content:flex-start">'+
+      t.tags.map(function(x){return '<span class="badge">'+esc(x)+'</span>'}).join("")+'</div>'+
+    '<p class="free-box"><b>الخطة المجانية:</b> '+esc(t.free)+'</p>'+
+    '<a class="visit" href="'+t.url+'" target="_blank" rel="noopener">افتح '+esc(t.name)+' الرسمي ←</a>'+
+    '<p class="note">الرابط يقود إلى الموقع الرسمي للأداة. تسجيل الدخول والدفع — إن اخترته — يكونان هناك فقط.</p>'
+  );
+}
+var PAGES={
+  privacy:{title:"سياسة الخصوصية",body:"<p>زعيم AI دليل روابط وشروحات فقط: لا نطلب تسجيل حساب، ولا نجمع أسماء أو كلمات مرور، ولا نرفع ملفاتك إلى أي خادم.</p><p>عند الضغط على رابط أداة تنتقل إلى موقعها الرسمي، وتخضع هناك لسياسة خصوصية تلك الشركة. ننصح بقراءتها قبل إدخال أي بيانات.</p>"},
+  terms:{title:"اتفاقية الاستخدام",body:"<p>المحتوى هنا للتعريف بالأدوات وشرحها، والعلامات والأسماء ملك لأصحابها. حدود الخطط المجانية قد تتغير من الشركات دون إشعار، فتأكد دائمًا من الموقع الرسمي قبل أي دفع.</p><p>استعمالك لأي أداة يكون على مسؤوليتك ووفق شروط تلك الأداة، خاصة فيما يخص حقوق المحتوى الذي تولّده وتنشره.</p>"}
+};
+document.querySelectorAll("[data-page]").forEach(function(b){
+  b.onclick=function(){var p=PAGES[b.getAttribute("data-page")];
+    showSheet('<button class="close-x" aria-label="إغلاق">✕</button>'+
+      '<h3 id="sheetTitle">'+p.title+'</h3>'+p.body);};
+});
+document.getElementById("prompts").innerHTML=PROMPTS.map(function(p,i){
+  return '<article class="prompt"><div class="for">'+esc(p.tool)+'</div><h3>'+esc(p.title)+'</h3>'+
+    '<code>'+esc(p.text)+'</code>'+
+    '<button class="copy" data-copy="'+i+'">انسخ البرومبت</button></article>';
+}).join("");
+document.querySelectorAll("[data-copy]").forEach(function(b){
+  b.onclick=function(){
+    var text=PROMPTS[+b.getAttribute("data-copy")].text;
+    function done(){b.textContent="✓ تم النسخ! الصقه في الأداة";b.classList.add("done");
+      setTimeout(function(){b.textContent="انسخ البرومبت";b.classList.remove("done")},2200);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){var ta=document.createElement("textarea");ta.value=text;
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){}
+      document.body.removeChild(ta);}
+  };
+});
+var themeBtn=document.getElementById("themeBtn");
+themeBtn.onclick=function(){
+  var cur=document.documentElement.getAttribute("data-theme");
+  var dark=cur?cur==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme",dark?"light":"dark");
+  themeBtn.textContent=dark?"🌙":"☀️";
+};
+var toTop=document.getElementById("toTop");
+window.addEventListener("scroll",function(){
+  toTop.classList.toggle("show",window.scrollY>700);
+},{passive:true});
+toTop.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
+</script>
+</body>
+</html>
