@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="زعيم AI — موقع عربي يجمع أفضل أدوات وتطبيقات الذكاء الاصطناعي المجانية وحيلها: محادثة، صور، فيديو، صوت وتصميم، بروابط رسمية وشروحات واضحة.">
+<meta name="description" content="زعيم AI — موقع عربي يجمع أفضل أدوات الذكاء الاصطناعي المجانية وحيلها، مع مساعد لاختيار الأداة، مقارنة بين الأدوات، سلاسل عمل جاهزة، حيل مخفية وكاشف روابط مزيفة.">
 <link rel="icon" href="data:,">
 <title>زعيم AI | أدوات وتطبيقات الذكاء الاصطناعي وحيلها</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -175,6 +175,98 @@ footer{margin-top:56px;padding:0 0 34px}
   padding:14px;min-height:52px;font-size:1.05rem}
 .close-x{float:inline-start;border:1px solid var(--line);background:var(--surface2);color:var(--ink);
   width:44px;height:44px;border-radius:12px;cursor:pointer;font-size:1.1rem}
+/* ===== مزايا جديدة: مساعد الاختيار، المقارنة، سلاسل العمل، الحيل المخفية ===== */
+.new-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.new-badges span{background:var(--purplebg);color:var(--purple);border-radius:999px;padding:4px 14px;font-weight:900;font-size:.85rem}
+.today{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+  padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.today .t-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff;flex:none;
+  font-family:"Cairo";font-weight:900;font-size:1.5rem}
+.today .t-body{flex:1;min-width:200px}
+.today small{color:var(--gold);font-weight:900}
+.today h3{margin:0;font-size:1.1rem;font-weight:900}
+.today p{margin:0;color:var(--muted);font-size:.94rem}
+.btn{border:0;cursor:pointer;font-weight:900;border-radius:12px;padding:11px 22px;font-size:.98rem;
+  background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff}
+.btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal2)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:26px}
+.finder-q{margin-bottom:18px}
+.finder-q b.q-label{display:flex;align-items:center;gap:10px;font-family:"Cairo";font-size:1.05rem;margin-bottom:10px}
+.q-num{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff;
+  display:grid;place-items:center;font-size:.9rem;flex:none}
+.opt-row{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;
+  padding:8px 20px;font-weight:800;cursor:pointer}
+.opt:hover{border-color:var(--teal)}
+.opt.on{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff;border-color:transparent}
+.finder-result{margin-top:8px}
+.reason{background:var(--chip);color:var(--teal2);border-radius:12px;padding:8px 14px;font-weight:800;
+  font-size:.88rem;margin-top:10px;text-align:center}
+.sort-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sort-row label{font-weight:900;color:var(--muted)}
+.sort-row select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);
+  color:var(--ink);font-family:inherit;font-weight:800;padding:0 14px;cursor:pointer}
+.meta-line{color:var(--muted);font-size:.8rem;font-weight:700;margin-top:8px}
+.meta-line .stars{color:var(--gold);letter-spacing:1px}
+.cmp-btn{position:absolute;top:10px;inset-inline-end:10px;border:1px solid var(--line);background:var(--surface2);
+  color:var(--muted);border-radius:999px;min-height:36px;padding:4px 13px;cursor:pointer;font-weight:900;font-size:.8rem}
+.cmp-btn:hover{border-color:var(--purple);color:var(--purple)}
+.cmp-btn.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.compare-bar{position:fixed;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline:0;margin-inline:auto;width:min(600px,calc(100% - 20px));z-index:70;display:none;
+  background:var(--ink);color:var(--bg);border-radius:18px;box-shadow:var(--shadow2);
+  padding:12px 16px;align-items:center;gap:12px;flex-wrap:wrap}
+.compare-bar.show{display:flex}
+.compare-bar .cb-names{flex:1;min-width:160px;font-weight:800;font-size:.94rem}
+.compare-bar .btn{padding:9px 18px}
+.compare-bar .cb-clear{background:none;border:0;color:inherit;cursor:pointer;font-weight:800;opacity:.75;min-height:40px}
+body.has-compare .to-top{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sheet.wide{width:min(880px,100%)}
+.cmp-grid{display:grid;gap:8px;margin-top:16px;font-size:.9rem}
+.cmp-grid>div{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}
+.cmp-grid .cmp-head{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff;font-family:"Cairo";font-weight:900;text-align:center}
+.cmp-grid .cmp-label{font-weight:900;color:var(--purple);background:var(--purplebg)}
+.cmp-grid .stars{color:var(--gold)}
+.wf-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.wf-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.wf-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wf-steps{grid-template-columns:1fr}}
+.step{background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:18px;cursor:pointer;position:relative;transition:border-color .18s,transform .18s}
+.step:hover{border-color:var(--teal);transform:translateY(-3px)}
+.step .s-num{position:absolute;top:14px;inset-inline-end:14px;width:28px;height:28px;border-radius:50%;
+  background:var(--purplebg);color:var(--purple);display:grid;place-items:center;font-weight:900;font-size:.85rem}
+.step .s-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;
+  font-family:"Cairo";font-weight:900;font-size:1.25rem;margin-bottom:10px}
+.step h3{margin:0;font-size:1rem;font-weight:900}
+.step p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.wf-desc{color:var(--muted);margin:0 0 16px}
+.secret-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:700px){.secret-grid{grid-template-columns:1fr}}
+.secret{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);display:flex;gap:14px}
+.secret .sec-num{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;
+  font-family:"Cairo";font-weight:900;background:linear-gradient(135deg,var(--gold),#e8a90c)}
+.secret h3{margin:0 0 4px;font-size:1.02rem;font-weight:900}
+.secret p{margin:0;color:var(--muted);font-size:.93rem}
+.secret a{color:var(--teal2);font-weight:900;text-decoration:none;font-size:.9rem}
+.secret a:hover{text-decoration:underline}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.lab-grid{grid-template-columns:1fr}}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:900;margin-bottom:6px;font-size:.94rem}
+.field input,.field select{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface2);color:var(--ink);font-family:inherit;font-size:1rem;padding:0 14px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--teal)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.field-row{grid-template-columns:1fr}}
+.out-box{background:var(--surface2);border:1px dashed var(--teal);border-radius:14px;padding:16px;
+  white-space:pre-wrap;line-height:1.85;font-size:.96rem;margin:14px 0}
+.check-result{border-radius:14px;padding:14px 16px;font-weight:800;margin-top:14px;display:none}
+.check-result.show{display:block}
+.check-result.ok{background:#e7f8ee;color:#0c6b3a;border:1px solid #22b07d}
+.check-result.warn{background:#fdecec;color:#a11212;border:1px solid #e0245e}
+.check-result.unknown{background:var(--goldbg);color:var(--gold);border:1px solid var(--gold)}
+@media(max-width:560px){.panel{padding:20px 16px}.today{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -188,9 +280,10 @@ footer{margin-top:56px;padding:0 0 34px}
     <span class="live"><i></i> محدّث الآن</span>
     <nav class="nav-links" aria-label="أقسام الموقع">
       <a href="#top" class="on">الرئيسية</a>
+      <a href="#finder">اختر أداتي</a>
       <a href="#tools">الأدوات</a>
-      <a href="#tricks">الحيل</a>
-      <a href="#about" class="hide-m">من نحن</a>
+      <a href="#workflows" class="hide-m">سلاسل العمل</a>
+      <a href="#secrets">الحيل المخفية</a>
       <a href="#faq" class="hide-m">الأسئلة</a>
     </nav>
     <button class="icon-btn" id="searchBtn" aria-label="بحث">🔍</button>
@@ -201,7 +294,7 @@ footer{margin-top:56px;padding:0 0 34px}
   <div class="hero"><div class="hero-in">
     <span class="welcome"><i></i> مرحبًا بك في زعيم AI</span>
     <h1>زعيم AI — <span class="hl">أدوات وتطبيقات</span> الذكاء الاصطناعي وحيلها</h1>
-    <p class="lead">موقع عربي يجمع لك أقوى أدوات وتطبيقات الذكاء الاصطناعي المجانية في مكان واحد: محادثة وكتابة، توليد صور وفيديو، تعليق صوتي وتصميم، مع شرح واضح لكل أداة وحدّها المجاني ورابطها الرسمي.</p>
+    <p class="lead">موقع عربي يجمع لك أقوى أدوات الذكاء الاصطناعي المجانية في مكان واحد، مع شرح كل أداة وحدّها المجاني ورابطها الرسمي — ومزايا لا تجدها في المواقع العادية: مساعد يختار لك الأداة، مقارنة فورية، سلاسل عمل جاهزة، وحيل مخفية داخل الأدوات نفسها.</p>
     <form class="searchbox" id="searchForm">
       <input id="searchInput" type="search" placeholder="ابحث عن أداة: فيديو، صوت، صورة…" aria-label="ابحث عن أداة">
       <button type="submit">ابحث</button>
@@ -211,10 +304,14 @@ footer{margin-top:56px;padding:0 0 34px}
       <button data-q="صوت">صوت</button><button data-q="كتابة">كتابة</button>
       <button data-q="مجاني">مجاني</button>
     </div>
+    <div class="new-badges" aria-label="مزايا جديدة">
+      <span>جديد: مساعد اختيار الأداة</span><span>مقارنة حتى 3 أدوات</span>
+      <span>سلاسل عمل جاهزة</span><span>كاشف روابط مزيفة</span><span>بحث بالدارجة</span>
+    </div>
     <div class="hero-stats">
       <div class="hstat"><b id="statTools">28</b><span>أداة وتطبيق</span></div>
-      <div class="hstat"><b>5</b><span>أقسام</span></div>
-      <div class="hstat"><b>6</b><span>حيل وبرومبتات</span></div>
+      <div class="hstat"><b>4</b><span>سلاسل عمل</span></div>
+      <div class="hstat"><b>8</b><span>حيل مخفية</span></div>
       <div class="hstat"><b>100%</b><span>روابط رسمية</span></div>
     </div>
   </div></div>
@@ -231,6 +328,50 @@ footer{margin-top:56px;padding:0 0 34px}
       <h3>ChatGPT: محادثة وكتابة وتحليل ملفات</h3></a>
   </div>
 
+  <div class="today" id="todayBox" aria-live="polite"></div>
+
+  <section id="finder">
+    <div class="sec-head">
+      <div><span class="kicker">ميزة جديدة</span>
+        <h2>اختر أداتي في 3 أسئلة <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2>
+        <p>لا تعرف من أين تبدأ؟ أجب عن 3 أسئلة وسنرشّح لك أنسب 3 أدوات مجانية لمهمتك، مع سبب الترشيح.</p></div>
+      <span class="sec-chip">ترشيح فوري</span>
+    </div>
+    <div class="panel">
+      <div class="finder-q">
+        <b class="q-label"><span class="q-num">1</span> ماذا تريد أن تصنع؟</b>
+        <div class="opt-row" role="group" aria-label="هدفك">
+          <button class="opt" data-fgroup="goal" data-fval="كتابة">كتابة ومحادثة</button>
+          <button class="opt" data-fgroup="goal" data-fval="صورة">صور</button>
+          <button class="opt on" data-fgroup="goal" data-fval="فيديو">فيديو وشورتات</button>
+          <button class="opt" data-fgroup="goal" data-fval="صوت">صوت وموسيقى</button>
+          <button class="opt" data-fgroup="goal" data-fval="تصميم">تصميم وعروض</button>
+          <button class="opt" data-fgroup="goal" data-fval="دراسة">دراسة وبحث</button>
+        </div>
+      </div>
+      <div class="finder-q">
+        <b class="q-label"><span class="q-num">2</span> ما مستواك؟</b>
+        <div class="opt-row" role="group" aria-label="مستواك">
+          <button class="opt on" data-fgroup="level" data-fval="مبتدئ">مبتدئ تمامًا</button>
+          <button class="opt" data-fgroup="level" data-fval="خبرة">عندي خبرة</button>
+          <button class="opt" data-fgroup="level" data-fval="احترافي">أريد الاحتراف</button>
+        </div>
+      </div>
+      <div class="finder-q">
+        <b class="q-label"><span class="q-num">3</span> ما الأهم عندك؟</b>
+        <div class="opt-row" role="group" aria-label="أولويتك">
+          <button class="opt on" data-fgroup="priority" data-fval="مجاني">مجاني سخي</button>
+          <button class="opt" data-fgroup="priority" data-fval="هاتف">سهولة الهاتف</button>
+          <button class="opt" data-fgroup="priority" data-fval="قوة">أقوى نتيجة</button>
+        </div>
+      </div>
+      <div class="finder-result">
+        <p class="count" id="finderTitle" aria-live="polite"></p>
+        <div class="grid" id="finderGrid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="latest">
     <div class="sec-head">
       <div><span class="kicker">جديد الموقع</span>
@@ -244,14 +385,125 @@ footer{margin-top:56px;padding:0 0 34px}
     <div class="sec-head">
       <div><span class="kicker">الدليل الكامل</span>
         <h2>كل الأدوات والتطبيقات <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2>
-        <p>اختر قسمًا للتصفية أو ابحث بالاسم. اضغط على أي بطاقة لقراءة شرح الأداة وحدّها المجاني قبل فتحها.</p></div>
+        <p>اختر قسمًا للتصفية أو ابحث بالاسم — وحتى بالدارجة: جرّب «تصاور» أو «شورت». اضغط «+ قارن» على أي بطاقة لمقارنة حتى 3 أدوات جنبًا إلى جنب.</p></div>
     </div>
     <div class="filters" id="filters"></div>
+    <div class="sort-row">
+      <label for="sortSel">رتّب حسب:</label>
+      <select id="sortSel">
+        <option value="default">الافتراضي</option>
+        <option value="free">الأقوى مجانًا ★</option>
+        <option value="easy">الأسهل للمبتدئ</option>
+        <option value="phone">الأفضل على الهاتف</option>
+        <option value="name">الاسم أبجديًا</option>
+      </select>
+    </div>
     <p class="count" id="count"></p>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty"><h3>لا توجد أداة مطابقة</h3>
       <p>جرّب كلمة أخرى مثل: فيديو، صورة، صوت، عرض تقديمي.</p></div>
     <p class="note">حدود الخطط المجانية كما رُوجعت في ديسمبر 2026، وقد تتغير من الشركة — تأكد دائمًا من صفحة الأداة الرسمية قبل أي دفع.</p>
+  </section>
+
+  <section id="workflows">
+    <div class="sec-head">
+      <div><span class="kicker">ميزة جديدة</span>
+        <h2>سلاسل عمل جاهزة خطوة بخطوة <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2>
+        <p>المحترفون لا يستعملون أداة واحدة، بل سلسلة أدوات. اختر هدفك واتبع الخطوات بالترتيب — اضغط أي خطوة لفتح شرح أداتها.</p></div>
+      <span class="sec-chip">4 سلاسل</span>
+    </div>
+    <div class="panel">
+      <div class="wf-tabs" id="wfTabs" role="group" aria-label="اختر سلسلة العمل"></div>
+      <p class="wf-desc" id="wfDesc"></p>
+      <div class="wf-steps" id="wfSteps"></div>
+      <p style="margin:18px 0 0"><button class="btn ghost" id="wfCopy">انسخ قائمة الخطوات</button></p>
+    </div>
+  </section>
+
+  <section id="secrets">
+    <div class="sec-head">
+      <div><span class="kicker">لا يعرفها كثيرون</span>
+        <h2>8 حيل مخفية داخل الأدوات نفسها <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2>
+        <p>ميزات قوية موجودة أصلًا في أدوات مشهورة، لكن أغلب الناس لا ينتبهون لها.</p></div>
+      <span class="sec-chip">حيل مجربة</span>
+    </div>
+    <div class="secret-grid">
+      <article class="secret"><span class="sec-num">1</span><div>
+        <h3>حوّل PDF إلى حوار صوتي للمذاكرة</h3>
+        <p>في Gemini Notebook ارفع ملف الدرس واطلب «ملخصًا صوتيًا»: يتحول إلى حوار بين شخصين يشرحان الدرس، تسمعه وأنت تمشي.</p>
+        <a href="https://notebook.google.com" target="_blank" rel="noopener">جرّبها في Gemini Notebook ←</a></div></article>
+      <article class="secret"><span class="sec-num">2</span><div>
+        <h3>نفس الشخصية في كل مشاهد قصتك</h3>
+        <p>في Google Flow أعد استعمال نفس الشخصية والعناصر عبر مشاهد متتالية، فتخرج قصتك بشخصية ثابتة بدل وجه يتغير كل مشهد.</p>
+        <a href="https://flow.google.com/" target="_blank" rel="noopener">جرّبها في Google Flow ←</a></div></article>
+      <article class="secret"><span class="sec-num">3</span><div>
+        <h3>بحث معمّق بتقرير ومصادر</h3>
+        <p>بدل سؤال سريع، اطلب من Gemini أو Perplexity بحثًا معمّقًا: يقرأ مصادر كثيرة ويرجع لك بتقرير منظم وروابط تتحقق منها.</p>
+        <a href="https://www.perplexity.ai/" target="_blank" rel="noopener">جرّبها في Perplexity ←</a></div></article>
+      <article class="secret"><span class="sec-num">4</span><div>
+        <h3>ترجمة تلقائية على فيديوك</h3>
+        <p>في CapCut فعّل التعليقات التلقائية: يكتب كلامك نصًا على الشاشة تلقائيًا، وأغلب المشاهدين يتابعون الشورتات بلا صوت.</p>
+        <a href="https://www.capcut.com/" target="_blank" rel="noopener">جرّبها في CapCut ←</a></div></article>
+      <article class="secret"><span class="sec-num">5</span><div>
+        <h3>وضع التفكير العميق للمسائل الصعبة</h3>
+        <p>في DeepSeek فعّل وضع التفكير قبل السؤال الصعب في الرياضيات أو البرمجة: يفكّر خطوة بخطوة قبل أن يجيب، فتقل أخطاؤه كثيرًا.</p>
+        <a href="https://chat.deepseek.com/" target="_blank" rel="noopener">جرّبها في DeepSeek ←</a></div></article>
+      <article class="secret"><span class="sec-num">6</span><div>
+        <h3>نص عربي واضح داخل الصورة</h3>
+        <p>أغلب مولّدات الصور تشوّه الحروف، إلا Ideogram: اكتب عنوان ملصقك أو صورتك المصغّرة داخل البرومبت فيظهر مقروءًا.</p>
+        <a href="https://ideogram.ai/" target="_blank" rel="noopener">جرّبها في Ideogram ←</a></div></article>
+      <article class="secret"><span class="sec-num">7</span><div>
+        <h3>فوتوشوب كامل بلا تثبيت</h3>
+        <p>Photopea يفتح ملفات PSD ويحررها في المتصفح مباشرة، بطبقات وأدوات تشبه فوتوشوب، ومجانًا بالكامل.</p>
+        <a href="https://www.photopea.com" target="_blank" rel="noopener">جرّبها في Photopea ←</a></div></article>
+      <article class="secret"><span class="sec-num">8</span><div>
+        <h3>دبلجة فيديو بصوتك أنت</h3>
+        <p>في ElevenLabs ادبلج فيديوك إلى لغة أخرى مع الحفاظ على نبرة صوتك الأصلية، بدل صوت روبوت غريب عنك.</p>
+        <a href="https://elevenlabs.io/" target="_blank" rel="noopener">جرّبها في ElevenLabs ←</a></div></article>
+    </div>
+  </section>
+
+  <section id="lab">
+    <div class="sec-head">
+      <div><span class="kicker">مختبر زعيم AI</span>
+        <h2>صانع البرومبت وكاشف الروابط <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2>
+        <p>أداتان صغيرتان داخل الموقع نفسه: ابنِ برومبتًا احترافيًا بملء خانات، وتحقق أن رابط أي أداة رسمي وليس موقعًا مزيفًا يسرق حسابك.</p></div>
+    </div>
+    <div class="lab-grid">
+      <div class="panel">
+        <h3 style="margin:0 0 16px;font-weight:900">صانع البرومبت</h3>
+        <div class="field"><label for="pbType">نوع المحتوى</label>
+          <select id="pbType">
+            <option value="short">سكربت شورت قصة</option>
+            <option value="ad">إعلان منتج</option>
+            <option value="image">وصف صورة</option>
+            <option value="article">مقال أو منشور</option>
+            <option value="lesson">شرح درس</option>
+          </select></div>
+        <div class="field"><label for="pbTopic">الموضوع</label>
+          <input id="pbTopic" type="text" placeholder="مثال: حارس خان يكتشف خاتمًا مسروقًا"></div>
+        <div class="field-row">
+          <div class="field"><label for="pbAudience">الجمهور</label>
+            <input id="pbAudience" type="text" placeholder="مثال: شباب 18-35"></div>
+          <div class="field"><label for="pbStyle">الأسلوب</label>
+            <select id="pbStyle">
+              <option>حماسي ومشوّق</option><option>بسيط وقريب من الناس</option>
+              <option>احترافي ورسمي</option><option>خفيف ومضحك</option>
+            </select></div>
+        </div>
+        <div class="out-box" id="pbOut" aria-live="polite"></div>
+        <button class="copy" id="pbCopy">انسخ البرومبت الجاهز</button>
+      </div>
+      <div class="panel">
+        <h3 style="margin:0 0 16px;font-weight:900">كاشف الروابط المزيفة</h3>
+        <p style="color:var(--muted);margin:0 0 16px">وصلك رابط أداة ذكاء اصطناعي في فيسبوك أو واتساب؟ الصقه هنا قبل تسجيل الدخول: نقارنه بنطاقات الأدوات الرسمية في دليلنا.</p>
+        <div class="field"><label for="checkInput">رابط الأداة</label>
+          <input id="checkInput" type="text" inputmode="url" placeholder="مثال: chatgpt.com أو رابط وصلك"></div>
+        <button class="btn" id="checkBtn" style="width:100%">تحقق من الرابط</button>
+        <div class="check-result" id="checkResult" role="status" aria-live="polite"></div>
+        <p class="note">الكاشف يعرف نطاقات أدوات هذا الدليل فقط. رابط «غير معروف» ليس بالضرورة مزيفًا، لكن لا تدخل كلمة مرورك إلا بعد التأكد من اسم النطاق حرفًا بحرف.</p>
+      </div>
+    </div>
   </section>
 
   <section id="tricks">
@@ -269,7 +521,7 @@ footer{margin-top:56px;padding:0 0 34px}
       <span style="color:var(--purple);font-weight:900">عن الموقع</span>
       <h2>ما هو زعيم AI؟</h2>
       <p>زعيم AI دليل عربي مستقل لأدوات وتطبيقات الذكاء الاصطناعي. نجرّب الأدوات ونختار الأقوى والأسهل على الهاتف، ونشرح كل أداة بلغة بسيطة: ماذا تفعل، ما حدّها المجاني، ولمن تصلح، مع رابطها الرسمي فقط.</p>
-      <p>هدفنا أن يصل أي مستخدم عربي إلى الأداة الصحيحة في ثوانٍ، دون ضياع بين المواقع المزيفة أو الوعود المبالغ فيها.</p>
+      <p>هدفنا أن يصل أي مستخدم عربي إلى الأداة الصحيحة في ثوانٍ، دون ضياع بين المواقع المزيفة أو الوعود المبالغ فيها. لهذا أضفنا ما لا تجده في الأدلة العادية: مساعد اختيار في 3 أسئلة، مقارنة فورية بين الأدوات، سلاسل عمل خطوة بخطوة، حيلًا مخفية داخل الأدوات، وكاشفًا للروابط المزيفة.</p>
     </div>
   </section>
 
@@ -278,12 +530,19 @@ footer{margin-top:56px;padding:0 0 34px}
     <details><summary>هل الأدوات في الدليل مجانية فعلًا؟</summary><p>كل أداة هنا لها خطة مجانية حقيقية بلا بطاقة بنكية. بعضها يحدّ الاستعمال اليومي أو الشهري، وكتبنا الحد المجاني في شرح كل أداة. الميزات الأقوى غالبًا في الخطط المدفوعة.</p></details>
     <details><summary>هل أستطيع استعمالها من الهاتف فقط؟</summary><p>نعم. كل الأدوات تعمل من متصفح الهاتف، وأغلبها له تطبيق رسمي. ابدأ بـ Gemini وCapCut وCanva فهي الأسهل على الهاتف.</p></details>
     <details><summary>هل الروابط آمنة؟</summary><p>كل الروابط تقود إلى المواقع الرسمية للشركات المطوّرة للأدوات. لا نرفع ملفات ولا نطلب كلمات مرور، وتسجيل الدخول يكون دائمًا في موقع الأداة نفسها.</p></details>
-    <details><summary>كيف أختار الأداة المناسبة لي؟</summary><p>حدّد مهمتك أولًا: كتابة، صورة، فيديو أو صوت، ثم صفِّ الدليل حسب القسم. اقرأ شرح الأداة وحدّها المجاني، وجرّب أداتين وقارن النتيجة قبل الاشتراك في أي خطة مدفوعة.</p></details>
+    <details><summary>كيف أختار الأداة المناسبة لي؟</summary><p>استعمل «اختر أداتي في 3 أسئلة» أعلى الموقع: حدّد هدفك ومستواك وأولويتك، وسيرشّح لك أنسب 3 أدوات مع سبب الترشيح. أو صفِّ الدليل حسب القسم وقارن بنفسك.</p></details>
+    <details><summary>كيف أقارن بين أداتين أو ثلاث؟</summary><p>اضغط زر «+ قارن» على بطاقة كل أداة تريدها (حتى 3 أدوات)، ثم اضغط «افتح المقارنة» في الشريط أسفل الشاشة: ستظهر الأدوات جنبًا إلى جنب في القسم والخطة المجانية والسهولة وقوة المجاني.</p></details>
+    <details><summary>ما هي سلاسل العمل؟</summary><p>خطوات مرتبة بأدوات مختلفة لإنجاز هدف كامل: مثلًا شورت فيروسي يمر بكتابة السكربت ثم توليد المشاهد ثم التعليق الصوتي ثم المونتاج. اختر سلسلتك واتبع الخطوات بالترتيب، ويمكنك نسخ قائمتها.</p></details>
+    <details><summary>كيف أعرف أن رابط أداة ما ليس مزيفًا؟</summary><p>الصق الرابط في «كاشف الروابط المزيفة» في مختبر الموقع: إن طابق نطاقه الرسمي أخبرك أنه رسمي، وإن حمل اسم أداة معروفة على نطاق مختلف حذّرك. لا تدخل كلمة مرورك في أي موقع قبل التأكد من النطاق حرفًا بحرف.</p></details>
   </section>
 </main>
 
 <footer><div class="wrap">
   <nav class="foot-links" aria-label="روابط الموقع">
+    <a href="#finder">اختر أداتي</a>
+    <a href="#workflows">سلاسل العمل</a>
+    <a href="#secrets">الحيل المخفية</a>
+    <a href="#lab">صانع البرومبت وكاشف الروابط</a>
     <a href="#about">عن الموقع</a>
     <button data-page="privacy">سياسة الخصوصية</button>
     <button data-page="terms">اتفاقية الاستخدام</button>
@@ -296,6 +555,11 @@ footer{margin-top:56px;padding:0 0 34px}
   <p class="note">الروابط تقود إلى المواقع الرسمية للأدوات. حدود الخطط المجانية رُوجعت في ديسمبر 2026 وقد تتغير.</p>
 </div></footer>
 
+<div class="compare-bar" id="compareBar" aria-live="polite">
+  <span class="cb-names" id="compareNames"></span>
+  <button class="btn" id="compareOpen">افتح المقارنة</button>
+  <button class="cb-clear" id="compareClear">مسح</button>
+</div>
 <button class="to-top" id="toTop" aria-label="العودة للأعلى">↑</button>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet" id="sheet"></div>
@@ -341,21 +605,83 @@ var PROMPTS=[
 {title:"موقع إلكتروني كامل",tool:"لـ Claude أو DeepSeek",text:"ابنِ صفحة موقع واحدة بالعربية RTL لنشاط [نوع النشاط]: عنوان رئيسي قوي، الخدمات مع الأسعار، آراء زبائن، وزر واتساب. HTML وCSS وJavaScript في ملف واحد، متجاوب مع الهاتف."}
 ];
 var CATS=["الكل","محادثة وكتابة","صور وتصميم","فيديو","صوت وموسيقى","بحث ودراسة","❤ المفضلة"];
-var state={cat:"الكل",q:"",favs:{}};
+var state={cat:"الكل",q:"",favs:{},compare:[],sort:"default"};
+/* تقييم زعيم AI لكل أداة: السهولة، تجربة الهاتف، قوة الخطة المجانية من 5، وأفضل استعمال */
+var META={
+"ChatGPT":{level:"سهل",phone:"ممتاز",free:3,best:"الكتابة والأفكار اليومية"},
+"Gemini":{level:"سهل",phone:"ممتاز",free:4,best:"الكتابة والصور بحساب Google"},
+"Claude":{level:"سهل",phone:"جيد",free:3,best:"النصوص الطويلة الطبيعية"},
+"DeepSeek":{level:"سهل",phone:"ممتاز",free:5,best:"محادثة مجانية قوية"},
+"Copilot":{level:"سهل",phone:"ممتاز",free:4,best:"المحادثة والصور في ويندوز"},
+"Grok":{level:"سهل",phone:"ممتاز",free:3,best:"الأخبار اللحظية"},
+"Perplexity":{level:"سهل",phone:"ممتاز",free:4,best:"بحث موثّق بالمصادر"},
+"Gemini Notebook":{level:"متوسط",phone:"جيد",free:5,best:"المذاكرة من ملفاتك"},
+"DeepL":{level:"سهل",phone:"ممتاز",free:4,best:"ترجمة دقيقة"},
+"QuillBot":{level:"سهل",phone:"جيد",free:3,best:"إعادة صياغة النصوص"},
+"Leonardo AI":{level:"متوسط",phone:"جيد",free:4,best:"صور شخصيات احترافية"},
+"Ideogram":{level:"سهل",phone:"جيد",free:3,best:"ملصقات بنص واضح"},
+"Canva":{level:"سهل",phone:"ممتاز",free:4,best:"تصميم منشورات بسرعة"},
+"Gamma":{level:"سهل",phone:"جيد",free:3,best:"عروض تقديمية فورية"},
+"Firefly":{level:"متوسط",phone:"جيد",free:3,best:"صور آمنة تجاريًا"},
+"Bing Image Creator":{level:"سهل",phone:"ممتاز",free:5,best:"صور مجانية بلا حدود تقريبًا"},
+"Remove.bg":{level:"سهل",phone:"ممتاز",free:2,best:"حذف خلفية الصور"},
+"Photopea":{level:"احترافي",phone:"متوسط",free:5,best:"تحرير صور كفوتوشوب"},
+"Google Flow":{level:"متوسط",phone:"جيد",free:4,best:"شورتات بقصة وشخصية ثابتة"},
+"Kling AI":{level:"متوسط",phone:"جيد",free:3,best:"فيديو واقعي سلس"},
+"Runway":{level:"احترافي",phone:"متوسط",free:2,best:"فيديو سينمائي احترافي"},
+"Luma Dream Machine":{level:"متوسط",phone:"جيد",free:3,best:"تحريك الصور الثابتة"},
+"Hailuo AI":{level:"سهل",phone:"جيد",free:4,best:"فيديو مجاني سخي"},
+"CapCut":{level:"سهل",phone:"ممتاز",free:5,best:"مونتاج الشورتات بالهاتف"},
+"HeyGen":{level:"متوسط",phone:"جيد",free:2,best:"مذيع افتراضي ودبلجة"},
+"ElevenLabs":{level:"متوسط",phone:"جيد",free:3,best:"تعليق صوتي واقعي"},
+"Suno":{level:"سهل",phone:"ممتاز",free:4,best:"أغانٍ كاملة من وصف"},
+"Udio":{level:"متوسط",phone:"جيد",free:3,best:"موسيقى بجودة استوديو"}
+};
+function meta(t){return META[t.name]||{level:"متوسط",phone:"جيد",free:3,best:t.tags[0]}}
+function stars(n){var s="";for(var i=0;i<5;i++)s+=i<n?"★":"☆";return s}
+var WORKFLOWS=[
+{id:"short",title:"شورت فيروسي",desc:"من الفكرة إلى فيديو جاهز للنشر، بأربع أدوات مجانية.",
+ steps:[["ChatGPT","اكتب سكربت 35 ثانية بهوك صادم ونهاية مفاجئة"],
+        ["Google Flow","ولّد مشاهد القصة بشخصية ثابتة وصوت"],
+        ["ElevenLabs","سجّل التعليق الصوتي بصوت واقعي متحمس"],
+        ["CapCut","ركّب المشاهد والترجمة التلقائية وانشر"]]},
+{id:"store",title:"منتج يبيع",desc:"صورة منتج نظيفة وإعلان مقنع لمتجرك أو صفحتك.",
+ steps:[["Leonardo AI","ولّد صورة منتج احترافية بإضاءة جميلة"],
+        ["Remove.bg","احذف الخلفية واجعل المنتج وحده البطل"],
+        ["Canva","صمّم منشور البيع بقالب جاهز وسعر واضح"],
+        ["ChatGPT","اكتب إعلانًا قصيرًا يبدأ بمشكلة الزبون"]]},
+{id:"study",title:"دراسة سريعة",desc:"من ملفات الدرس إلى عرض تقديمي، بلا ضياع.",
+ steps:[["Gemini Notebook","ارفع ملفاتك واسألها، وحوّلها لملخص صوتي"],
+        ["Perplexity","تحقق من المعلومات واجمع المصادر"],
+        ["QuillBot","أعد صياغة بحثك بأسلوبك الخاص"],
+        ["Gamma","حوّل الخلاصة إلى عرض تقديمي جاهز"]]},
+{id:"song",title:"أغنية كاملة",desc:"كلمات ولحن وغلاف وفيديو، من هاتفك فقط.",
+ steps:[["ChatGPT","اكتب كلمات أغنية قصيرة بقافية سهلة"],
+        ["Suno","حوّل الكلمات إلى أغنية بالغناء والموسيقى"],
+        ["Ideogram","صمّم غلاف الأغنية بعنوان واضح"],
+        ["CapCut","اجمع الأغنية والغلاف في فيديو للنشر"]]}
+];
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function cardHTML(t){
   var fav=state.favs[t.name]?" on":"";
+  var inCmp=state.compare.indexOf(t.name)>-1;
+  var m=meta(t);
   return '<article class="card" data-open="'+esc(t.name)+'" tabindex="0" role="button" aria-label="شرح '+esc(t.name)+'">'+
     '<button class="fav'+fav+'" data-fav="'+esc(t.name)+'" aria-label="حفظ '+esc(t.name)+' في المفضلة">❤</button>'+
+    '<button class="cmp-btn'+(inCmp?" on":"")+'" data-cmp="'+esc(t.name)+'" aria-pressed="'+inCmp+'">'+(inCmp?"✓ تقارن":"+ قارن")+'</button>'+
     '<div class="app-icon" style="background:linear-gradient(135deg,'+t.c1+','+t.c2+')">'+esc(t.name.charAt(0))+'</div>'+
     '<h3>'+esc(t.title)+'</h3><div class="cat">'+esc(t.cat)+'</div>'+
+    '<div class="meta-line"><span class="stars" title="قوة الخطة المجانية">'+stars(m.free)+'</span> مجاني • '+m.level+' • هاتف '+m.phone+'</div>'+
     '<div class="badges">'+t.tags.map(function(x){return '<span class="badge">'+esc(x)+'</span>'}).join("")+
     '<span class="badge free">خطة مجانية</span></div></article>';
 }
 function bindCards(scope){
   scope.querySelectorAll("[data-fav]").forEach(function(b){
     b.onclick=function(e){e.stopPropagation();var n=b.getAttribute("data-fav");
-      state.favs[n]=!state.favs[n];render();renderLatest();};
+      state.favs[n]=!state.favs[n];refreshCards();};
+  });
+  scope.querySelectorAll("[data-cmp]").forEach(function(b){
+    b.onclick=function(e){e.stopPropagation();toggleCompare(b.getAttribute("data-cmp"));};
   });
   scope.querySelectorAll("[data-open]").forEach(function(c){
     function open(){openTool(c.getAttribute("data-open"))}
@@ -372,15 +698,30 @@ CATS.forEach(function(c){
     render();};
   filtersEl.appendChild(b);
 });
+/* بحث يفهم العربية والدارجة: يوحّد الهمزات والتاء المربوطة ويفهم مرادفات مثل «تصاور» و«شورت» */
+function norm(s){return String(s).toLowerCase()
+  .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+  .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ـ/g,"");}
+var SYN={"تصاور":"صوره","تصويره":"صوره","صور":"صوره","شورت":"فيديو","شورتات":"فيديو",
+  "ريلز":"فيديو","فيديوهات":"فيديو","اغنيه":"موسيقى","غنيه":"موسيقى","اغاني":"موسيقى",
+  "صوتيات":"صوت","ترجمه":"ترجمه","مونتاج":"مونتاج","بوربوينت":"عرض","شرائح":"عرض",
+  "لوغو":"شعار","هويه":"تصميم","مذاكره":"دراسه","دروس":"دراسه"};
 function render(){
-  var q=state.q.trim();
+  var q=norm(state.q.trim());
   var list=TOOLS.filter(function(t){
     if(state.cat==="❤ المفضلة"&&!state.favs[t.name])return false;
     if(state.cat!=="الكل"&&state.cat!=="❤ المفضلة"&&t.cat!==state.cat)return false;
-    if(q){var hay=(t.name+" "+t.title+" "+t.cat+" "+t.desc+" "+t.kw+" "+t.tags.join(" ")+" مجاني خطة مجانية").toLowerCase();
-      if(hay.indexOf(q.toLowerCase())===-1)return false;}
+    if(q){var hay=norm(t.name+" "+t.title+" "+t.cat+" "+t.desc+" "+t.kw+" "+t.tags.join(" ")+" مجاني خطة مجانية "+meta(t).best);
+      var alt=SYN[q]?norm(SYN[q]):null;
+      if(hay.indexOf(q)===-1&&(!alt||hay.indexOf(alt)===-1))return false;}
     return true;
   });
+  if(state.sort==="free")list.sort(function(a,b){return meta(b).free-meta(a).free});
+  else if(state.sort==="easy"){var lv={"سهل":0,"متوسط":1,"احترافي":2};
+    list.sort(function(a,b){return lv[meta(a).level]-lv[meta(b).level]||meta(b).free-meta(a).free});}
+  else if(state.sort==="phone"){var ph={"ممتاز":0,"جيد":1,"متوسط":2};
+    list.sort(function(a,b){return ph[meta(a).phone]-ph[meta(b).phone]||meta(b).free-meta(a).free});}
+  else if(state.sort==="name")list.sort(function(a,b){return a.name.localeCompare(b.name)});
   document.getElementById("count").textContent="عرض "+list.length+" من "+TOOLS.length+" أداة وتطبيق";
   document.getElementById("empty").classList.toggle("show",list.length===0);
   var grid=document.getElementById("grid");
@@ -411,7 +752,8 @@ document.querySelectorAll(".quick button").forEach(function(b){
     document.getElementById("tools").scrollIntoView({behavior:"smooth"});};
 });
 var modal=document.getElementById("modal"),sheet=document.getElementById("sheet");
-function showSheet(html){sheet.innerHTML=html;modal.classList.add("show");
+function showSheet(html,wide){sheet.innerHTML=html;sheet.classList.toggle("wide",!!wide);
+  modal.classList.add("show");
   sheet.querySelector(".close-x").onclick=closeSheet;}
 function closeSheet(){modal.classList.remove("show")}
 modal.addEventListener("click",function(e){if(e.target===modal)closeSheet();});
@@ -426,6 +768,8 @@ function openTool(name){
     '<p>'+esc(t.desc)+'</p>'+
     '<div class="badges" style="justify-content:flex-start">'+
       t.tags.map(function(x){return '<span class="badge">'+esc(x)+'</span>'}).join("")+'</div>'+
+    '<p class="meta-line" style="font-size:.92rem">الأفضل لـ: <b>'+esc(meta(t).best)+'</b> • المستوى: '+meta(t).level+
+      ' • الهاتف: '+meta(t).phone+' • قوة المجاني: <span class="stars">'+stars(meta(t).free)+'</span></p>'+
     '<p class="free-box"><b>الخطة المجانية:</b> '+esc(t.free)+'</p>'+
     '<a class="visit" href="'+t.url+'" target="_blank" rel="noopener">افتح '+esc(t.name)+' الرسمي ←</a>'+
     '<p class="note">الرابط يقود إلى الموقع الرسمي للأداة. تسجيل الدخول والدفع — إن اخترته — يكونان هناك فقط.</p>'
@@ -471,6 +815,256 @@ window.addEventListener("scroll",function(){
   toTop.classList.toggle("show",window.scrollY>700);
 },{passive:true});
 toTop.onclick=function(){window.scrollTo({top:0,behavior:"smooth"});};
+
+/* ===== المزايا الجديدة ===== */
+function refreshCards(){render();renderLatest();renderFinder();}
+function copyText(text,btn,doneLabel){
+  var old=btn.textContent;
+  function done(){btn.textContent=doneLabel||"✓ تم النسخ!";btn.classList.add("done");
+    setTimeout(function(){btn.textContent=old;btn.classList.remove("done")},2200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){}
+    document.body.removeChild(ta);}
+}
+document.getElementById("sortSel").addEventListener("change",function(e){
+  state.sort=e.target.value;render();
+});
+
+/* --- مقارنة حتى 3 أدوات --- */
+function toggleCompare(name){
+  var i=state.compare.indexOf(name);
+  if(i>-1)state.compare.splice(i,1);
+  else if(state.compare.length>=3){
+    var bar=document.getElementById("compareBar");
+    document.getElementById("compareNames").textContent="الحد الأقصى 3 أدوات — امسح واحدة أولًا";
+    bar.classList.add("show");document.body.classList.add("has-compare");
+    setTimeout(updateCompareBar,2400);return;
+  }
+  else state.compare.push(name);
+  updateCompareBar();refreshCards();
+}
+function updateCompareBar(){
+  var bar=document.getElementById("compareBar");
+  bar.classList.toggle("show",state.compare.length>0);
+  document.body.classList.toggle("has-compare",state.compare.length>0);
+  document.getElementById("compareNames").textContent=
+    state.compare.length?("تقارن: "+state.compare.join(" × ")+" ("+state.compare.length+"/3)"):"";
+}
+document.getElementById("compareClear").onclick=function(){
+  state.compare=[];updateCompareBar();refreshCards();};
+document.getElementById("compareOpen").onclick=function(){
+  if(state.compare.length<2){
+    showSheet('<button class="close-x" aria-label="إغلاق">✕</button>'+
+      '<h3 id="sheetTitle">اختر أداة ثانية للمقارنة</h3>'+
+      '<p>اخترت «'+esc(state.compare[0]||"")+'». اضغط «+ قارن» على بطاقة أداة أخرى، ثم افتح المقارنة لتراهما جنبًا إلى جنب.</p>');
+    return;
+  }
+  var list=state.compare.map(function(n){
+    var f=null;TOOLS.forEach(function(t){if(t.name===n)f=t});return f;});
+  var rows=[
+    ["القسم",function(t){return t.cat}],
+    ["الأفضل لـ",function(t){return meta(t).best}],
+    ["الخطة المجانية",function(t){return t.free}],
+    ["قوة المجاني",function(t){return '<span class="stars">'+stars(meta(t).free)+'</span>'}],
+    ["المستوى",function(t){return meta(t).level}],
+    ["تجربة الهاتف",function(t){return meta(t).phone}],
+    ["الرابط الرسمي",function(t){return '<a href="'+t.url+'" target="_blank" rel="noopener" style="color:var(--teal2);font-weight:900">افتح '+esc(t.name)+' ←</a>'}]
+  ];
+  var cols="86px repeat("+list.length+",1fr)";
+  var html='<button class="close-x" aria-label="إغلاق">✕</button>'+
+    '<h3 id="sheetTitle">مقارنة الأدوات</h3>'+
+    '<p>قارن الخطة المجانية والسهولة وتجربة الهاتف، ثم جرّب الأقرب لهدفك أولًا.</p>'+
+    '<div class="cmp-grid" style="grid-template-columns:'+cols+'">'+
+    '<div class="cmp-label">وجه المقارنة</div>'+
+    list.map(function(t){return '<div class="cmp-head">'+esc(t.name)+'</div>'}).join("");
+  rows.forEach(function(r){
+    html+='<div class="cmp-label">'+r[0]+'</div>'+
+      list.map(function(t){return '<div>'+r[1](t)+'</div>'}).join("");
+  });
+  html+='</div>';
+  showSheet(html,true);
+};
+
+/* --- مساعد اختيار الأداة --- */
+var FINDER={goal:"فيديو",level:"مبتدئ",priority:"مجاني"};
+var GOAL_CAT={"كتابة":"محادثة وكتابة","صورة":"صور وتصميم","فيديو":"فيديو",
+  "صوت":"صوت وموسيقى","تصميم":"صور وتصميم","دراسة":"بحث ودراسة"};
+var GOAL_BONUS={"صورة":["Leonardo AI","Ideogram","Bing Image Creator","Firefly","Gemini"],
+  "تصميم":["Canva","Gamma","Ideogram","Photopea"],
+  "صوت":["ElevenLabs","Suno","Udio","HeyGen"],
+  "فيديو":["Google Flow","CapCut","Kling AI","Hailuo AI"],
+  "كتابة":["ChatGPT","Claude","Gemini","DeepSeek"],
+  "دراسة":["Gemini Notebook","Perplexity","DeepL","QuillBot"]};
+function finderScore(t){
+  var m=meta(t),s=0;
+  if(t.cat===GOAL_CAT[FINDER.goal])s+=10;
+  if((GOAL_BONUS[FINDER.goal]||[]).indexOf(t.name)>-1)s+=6;
+  if(FINDER.priority==="مجاني")s+=m.free*2;
+  if(FINDER.priority==="هاتف")s+=m.phone==="ممتاز"?7:m.phone==="جيد"?3:0;
+  if(FINDER.priority==="قوة")s+=(m.level==="احترافي"?6:m.level==="متوسط"?4:2)+m.free;
+  if(FINDER.level==="مبتدئ")s+=m.level==="سهل"?7:m.level==="متوسط"?2:0;
+  if(FINDER.level==="خبرة")s+=m.level==="متوسط"?5:m.level==="سهل"?3:2;
+  if(FINDER.level==="احترافي")s+=m.level==="احترافي"?7:m.level==="متوسط"?4:1;
+  return s;
+}
+function renderFinder(){
+  var top=TOOLS.slice().sort(function(a,b){return finderScore(b)-finderScore(a)}).slice(0,3);
+  var goalLabel={"كتابة":"كتابة ومحادثة","صورة":"صور","فيديو":"فيديو وشورتات",
+    "صوت":"صوت وموسيقى","تصميم":"تصميم وعروض","دراسة":"دراسة وبحث"}[FINDER.goal];
+  var prLabel={"مجاني":"مجاني سخي","هاتف":"سهولة الهاتف","قوة":"أقوى نتيجة"}[FINDER.priority];
+  document.getElementById("finderTitle").textContent=
+    "ترشيحنا لك — "+goalLabel+" • "+FINDER.level+" • "+prLabel+":";
+  var grid=document.getElementById("finderGrid");
+  grid.innerHTML=top.map(function(t){
+    var m=meta(t);
+    return '<div>'+cardHTML(t)+
+      '<p class="reason">لماذا؟ الأفضل لـ'+esc(m.best)+' • مجاني '+stars(m.free)+' • '+m.level+'</p></div>';
+  }).join("");
+  bindCards(grid);
+}
+document.querySelectorAll("[data-fgroup]").forEach(function(b){
+  b.onclick=function(){
+    FINDER[b.getAttribute("data-fgroup")]=b.getAttribute("data-fval");
+    document.querySelectorAll('[data-fgroup="'+b.getAttribute("data-fgroup")+'"]')
+      .forEach(function(x){x.classList.toggle("on",x===b)});
+    renderFinder();
+  };
+});
+renderFinder();
+
+/* --- أداة اليوم وفاجئني --- */
+var todayTool=null;
+function renderToday(t,label){
+  todayTool=t;
+  document.getElementById("todayBox").innerHTML=
+    '<span class="t-icon" style="background:linear-gradient(135deg,'+t.c1+','+t.c2+')">'+esc(t.name.charAt(0))+'</span>'+
+    '<div class="t-body"><small>'+label+'</small><h3>'+esc(t.title)+'</h3><p>'+esc(t.desc)+'</p></div>'+
+    '<button class="btn" id="todayOpen">افتح شرحها</button>'+
+    '<button class="btn ghost" id="todayRandom">فاجئني بأداة أخرى</button>';
+  document.getElementById("todayOpen").onclick=function(){openTool(t.name);};
+  document.getElementById("todayRandom").onclick=function(){
+    var next=t;
+    while(next===t)next=TOOLS[Math.floor(Math.random()*TOOLS.length)];
+    renderToday(next,"أداة عشوائية اخترناها لك");
+  };
+}
+renderToday(TOOLS[Math.floor(Date.now()/86400000)%TOOLS.length],"أداة اليوم — جرّبها قبل غيرها");
+
+/* --- سلاسل العمل --- */
+var wfCurrent=WORKFLOWS[0];
+function toolByName(n){var f=null;TOOLS.forEach(function(t){if(t.name===n)f=t});return f}
+function renderWorkflow(wf){
+  wfCurrent=wf;
+  document.querySelectorAll("#wfTabs .opt").forEach(function(b){
+    b.classList.toggle("on",b.getAttribute("data-wf")===wf.id);});
+  document.getElementById("wfDesc").textContent=wf.desc;
+  var steps=document.getElementById("wfSteps");
+  steps.innerHTML=wf.steps.map(function(s,i){
+    var t=toolByName(s[0]);
+    return '<article class="step" data-open="'+esc(t.name)+'" tabindex="0" role="button" aria-label="شرح '+esc(t.name)+'">'+
+      '<span class="s-num">'+(i+1)+'</span>'+
+      '<span class="s-icon" style="background:linear-gradient(135deg,'+t.c1+','+t.c2+')">'+esc(t.name.charAt(0))+'</span>'+
+      '<h3>'+esc(t.name)+'</h3><p>'+esc(s[1])+'</p></article>';
+  }).join("");
+  bindCards(steps);
+}
+var wfTabs=document.getElementById("wfTabs");
+WORKFLOWS.forEach(function(wf){
+  var b=document.createElement("button");
+  b.className="opt";b.textContent=wf.title;b.setAttribute("data-wf",wf.id);
+  b.onclick=function(){renderWorkflow(wf);};
+  wfTabs.appendChild(b);
+});
+renderWorkflow(WORKFLOWS[0]);
+document.getElementById("wfCopy").onclick=function(){
+  var text="سلسلة عمل: "+wfCurrent.title+"\n"+wfCurrent.steps.map(function(s,i){
+    return (i+1)+". "+s[0]+" — "+s[1];}).join("\n");
+  copyText(text,this,"✓ نُسخت الخطوات!");
+};
+
+/* --- صانع البرومبت --- */
+function buildPrompt(){
+  var type=document.getElementById("pbType").value;
+  var topic=document.getElementById("pbTopic").value.trim()||"[اكتب موضوعك هنا]";
+  var aud=document.getElementById("pbAudience").value.trim()||"جمهور عربي عام";
+  var style=document.getElementById("pbStyle").value;
+  var T={
+    short:"اكتب سكربت شورت 35 ثانية عن: "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
+      ". ابدأ بهوك صادم في أول 3 ثوانٍ، تصعيد سريع، ونهاية بمفاجأة ذكية. قسّمه إلى 6 مشاهد، ولكل مشهد: جملة التعليق الصوتي + وصف الصورة بالإنجليزية.",
+    ad:"اكتب إعلانًا قصيرًا يبيع: "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
+      ". ابدأ بمشكلة الزبون، اعرض الحل في سطرين، اذكر فائدة واحدة قوية، واختم بدعوة واحدة واضحة للشراء. بلا مبالغة وبلا وعود كاذبة.",
+    image:"صِف لي صورة احترافية عن: "+topic+"، موجهة لـ"+aud+"، بأسلوب "+style+
+      ". أعطني البرومبت بالإنجليزية جاهزًا للصق في مولّد صور، مع تحديد الإضاءة وزاوية الكاميرا والألوان، وبدون أي نص داخل الصورة.",
+    article:"اكتب منشورًا/مقالًا قصيرًا عن: "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
+      ". عنوان يجذب النقر، مقدمة بسؤال أو موقف، 3 نقاط عملية بأمثلة، وخاتمة بسؤال يدعو للتعليق.",
+    lesson:"اشرح درس: "+topic+" لطالب من "+aud+"، بأسلوب "+style+
+      ". ابدأ بمثال من الحياة اليومية، ثم القاعدة ببساطة، ثم مثال محلول خطوة بخطوة، واختم بـ3 أسئلة تدريبية مع حلولها."
+  };
+  document.getElementById("pbOut").textContent=T[type];
+  return T[type];
+}
+["pbType","pbTopic","pbAudience","pbStyle"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",buildPrompt);
+  document.getElementById(id).addEventListener("change",buildPrompt);
+});
+buildPrompt();
+document.getElementById("pbCopy").onclick=function(){
+  copyText(buildPrompt(),this,"✓ تم النسخ! الصقه في أداتك");};
+
+/* --- كاشف الروابط المزيفة --- */
+function hostOf(url){
+  try{return new URL(url).hostname.toLowerCase().replace(/^www\./,"");}catch(e){return null}
+}
+var OFFICIAL={};
+TOOLS.forEach(function(t){var h=hostOf(t.url);if(h)OFFICIAL[h]=t.name;});
+var BRAND_WORDS=["chatgpt","gemini","claude","deepseek","copilot","grok","perplexity",
+  "deepl","quillbot","leonardo","ideogram","canva","gamma","firefly","photopea",
+  "kling","runway","luma","hailuo","capcut","heygen","elevenlabs","suno","udio","notebooklm"];
+function checkLink(){
+  var raw=document.getElementById("checkInput").value.trim();
+  var box=document.getElementById("checkResult");
+  box.className="check-result show";
+  if(!raw){box.classList.add("unknown");box.textContent="الصق رابطًا أولًا ثم اضغط تحقق.";return;}
+  var url=/^https?:\/\//i.test(raw)?raw:"https://"+raw;
+  var host=hostOf(url);
+  if(!host||host.indexOf(".")===-1){
+    box.classList.add("warn");
+    box.textContent="هذا لا يبدو رابطًا صحيحًا. تأكد من نسخه كاملًا قبل فتحه.";
+    return;
+  }
+  var officialName=null;
+  Object.keys(OFFICIAL).forEach(function(h){
+    if(host===h||host.slice(-(h.length+1))==="."+h)officialName=OFFICIAL[h];});
+  if(officialName){
+    box.classList.add("ok");
+    box.textContent="✓ رابط رسمي: النطاق "+host+" هو موقع "+officialName+" الرسمي في دليلنا. يمكنك تسجيل الدخول فيه.";
+    return;
+  }
+  var brand=null;
+  BRAND_WORDS.forEach(function(w){if(host.replace(/[^a-z]/g,"").indexOf(w)>-1)brand=w;});
+  if(brand){
+    box.classList.add("warn");
+    box.textContent="⚠ تحذير: النطاق "+host+" يحمل اسم «"+brand+"» لكنه ليس النطاق الرسمي. هذا أسلوب المواقع المزيفة لسرقة الحسابات — لا تدخل كلمة مرورك، وافتح الأداة من رابطها في دليلنا.";
+    return;
+  }
+  box.classList.add("unknown");
+  box.textContent="النطاق "+host+" غير موجود في دليلنا، فلا نستطيع تأكيده. تحقق من اسم الشركة ونطاقها الرسمي حرفًا بحرف قبل إدخال أي بيانات.";
+}
+document.getElementById("checkBtn").onclick=checkLink;
+document.getElementById("checkInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();checkLink();}});
+
+/* اختصار لوحة المفاتيح: / للبحث */
+document.addEventListener("keydown",function(e){
+  if(e.key==="/"&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){
+    e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});
+    setTimeout(function(){input.focus()},350);
+  }
+});
 </script>
 </body>
 </html>
