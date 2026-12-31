@@ -52,7 +52,8 @@
       "name": "بندو كريم",
       "jobTitle": "مؤسس ومطوّر موقع زعيم AI",
       "url": "https://karimbandou758-boop.github.io/zaim_ai/#developer",
-      "image": "https://karimbandou758-boop.github.io/zaim_ai/assets/avatar.webp"
+      "image": "https://karimbandou758-boop.github.io/zaim_ai/assets/avatar.webp",
+      "sameAs": ["https://www.facebook.com/karim.bendou.39"]
     },
     {
       "@type": "FAQPage",
@@ -512,6 +513,16 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
 /* Modal polish */
 .modal{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 @media(prefers-reduced-motion:reduce){.hero::before,.live i,.developer::after,.card-in{animation:none!important}}
+.social a{color:var(--teal2);text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:5px}
+.social a:hover{text-decoration:underline}
+.social a.wa{color:#16a34a}
+.dev-contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dev-contact a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:900;font-size:.9rem;
+  border-radius:999px;padding:8px 18px;border:1px solid rgba(242,193,78,.5);transition:transform .16s,background .16s}
+.dev-contact a:hover{transform:translateY(-2px)}
+.dev-contact a.dc-wa{background:#16a34a;color:#fff;border-color:#16a34a}
+.dev-contact a.dc-fb{background:#1877f2;color:#fff;border-color:#1877f2}
+@media(max-width:640px){.dev-contact{justify-content:center}}
 </style>
 </head>
 <body id="top">
@@ -797,6 +808,10 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
           <span>روابط رسمية فقط</span>
           <span>تحديث مستمر بأحدث الأدوات</span>
         </div>
+        <div class="dev-contact">
+          <a class="dc-wa" href="https://wa.me/213561232801" target="_blank" rel="noopener">💬 واتساب: 0561232801</a>
+          <a class="dc-fb" href="https://www.facebook.com/karim.bendou.39" target="_blank" rel="noopener">فيسبوك</a>
+        </div>
       </div>
     </div>
   </section>
@@ -823,12 +838,14 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
     <a href="#developer">مطوّر الموقع</a>
     <a href="privacy.html">سياسة الخصوصية</a>
     <a href="terms.html">اتفاقية الاستخدام</a>
-    <a href="#faq">اتصل بنا</a>
+    <a href="https://wa.me/213561232801" target="_blank" rel="noopener">اتصل بنا (واتساب)</a>
   </nav>
   <div class="foot-line">
     <span><b>زعيم AI</b> — أفضل موقع عربي لأدوات وتطبيقات الذكاء الاصطناعي المجانية وحيلها. طوّره <b>بندو كريم</b>.</span>
-    <!-- استبدل # بروابط حساباتك الحقيقية وأضف بريدك الإلكتروني عند الجاهزية -->
-    <span class="social" aria-label="حسابات التواصل"><span>Facebook</span><span>Telegram</span><span>Youtube</span><span>X</span></span>
+    <span class="social" aria-label="حسابات التواصل">
+      <a href="https://www.facebook.com/karim.bendou.39" target="_blank" rel="noopener">Facebook</a>
+      <a class="wa" href="https://wa.me/213561232801" target="_blank" rel="noopener">WhatsApp</a>
+    </span>
   </div>
   <p class="note">الروابط تقود إلى المواقع الرسمية للأدوات. حدود الخطط المجانية رُوجعت في ديسمبر 2026 وقد تتغير.</p>
 </div></footer>
