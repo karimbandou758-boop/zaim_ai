@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://karimbandou758-boop.github.io/zaim_ai/sitemap.xml
