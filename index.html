@@ -165,8 +165,9 @@ button,input{min-height:44px;font-family:inherit}
 @media(max-width:860px){.nav-links a.hide-m{display:none}.live{display:none}}
 @media(max-width:560px){.wrap{padding:0 10px}.topbar-in{padding:6px 8px;gap:4px}.logo small{display:none}.logo b{font-size:.95rem}
   .logo{gap:6px}.logo-mark{width:34px;height:34px;font-size:1.1rem;border-radius:10px}
-  .nav-links{min-width:0}.nav-links a{padding:7px 5px;font-size:.8rem}
+  .nav-links{min-width:0;overflow:hidden}.nav-links a{padding:7px 4px;font-size:.78rem}
   .nav-links a.on{display:none}.icon-btn{width:36px;height:36px;font-size:.92rem}}
+@media(max-width:400px){.topbar-in{gap:2px}.nav-links a{padding:7px 3px;font-size:.75rem}.logo b{font-size:.88rem}}
 .hero{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:26px;
   box-shadow:var(--shadow);padding:38px 34px 30px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -335,6 +336,10 @@ footer{margin-top:56px;padding:0 0 34px}
 .compare-bar .cb-names{flex:1;min-width:160px;font-weight:800;font-size:.94rem}
 .compare-bar .btn{padding:9px 18px}
 .compare-bar .cb-clear{background:none;border:0;color:inherit;cursor:pointer;font-weight:800;opacity:.75;min-height:40px}
+@media(max-width:560px){.compare-bar{flex-wrap:nowrap;padding:9px 10px;gap:8px}
+  .compare-bar .cb-names{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.86rem}
+  .compare-bar .btn{padding:8px 14px;flex:none;font-size:.9rem}
+  .compare-bar .cb-clear{display:none}}
 body.has-compare .to-top{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .sheet.wide{width:min(880px,100%)}
 .cmp-grid{display:grid;gap:8px;margin-top:16px;font-size:.9rem}
@@ -591,7 +596,7 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
       <a href="#finder">اختر أداتي</a>
       <a href="#tools">الأدوات</a>
       <a href="#workflows" class="hide-m">سلاسل العمل</a>
-      <a href="#secrets">الحيل المخفية</a>
+      <a href="#secrets" class="hide-m">الحيل المخفية</a>
       <a href="#faq" class="hide-m">الأسئلة</a>
     </nav>
     <button class="icon-btn" id="searchBtn" aria-label="بحث">🔍</button>
@@ -882,6 +887,7 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
       <h2>ما هو زعيم AI؟</h2>
       <p>زعيم AI دليل عربي مستقل لأدوات وتطبيقات الذكاء الاصطناعي. نجرّب الأدوات ونختار الأقوى والأسهل على الهاتف، ونشرح كل أداة بلغة بسيطة: ماذا تفعل، ما حدّها المجاني، ولمن تصلح، مع رابطها الرسمي فقط.</p>
       <p>هدفنا أن يصل أي مستخدم عربي إلى الأداة الصحيحة في ثوانٍ، دون ضياع بين المواقع المزيفة أو الوعود المبالغ فيها. لهذا أضفنا ما لا تجده في الأدلة العادية: مساعد اختيار في 3 أسئلة، مقارنة فورية بين الأدوات، سلاسل عمل خطوة بخطوة، حيلًا مخفية داخل الأدوات، وكاشفًا للروابط المزيفة.</p>
+      <p class="note" style="margin-top:4px">ملاحظة بشفافية: رابطا Fish Audio وElevenLabs في هذا الدليل هما رابطا إحالة — السعر نفسه لك، وقد يكسب الموقع عمولة صغيرة عند تسجيلك.</p>
       <div class="about-founder">
         <img src="assets/avatar.webp" width="58" height="58" loading="lazy" decoding="async" alt="بندو كريم، مؤسس ومطوّر موقع زعيم AI">
         <div><b>بندو كريم</b><span>مؤسس ومطوّر موقع «زعيم AI»</span></div>
@@ -1127,6 +1133,11 @@ var WORKFLOWS=[
         ["Gamma","اصنع شرائح ملخصة للمراجعة السريعة"]]}
 ];
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+/* عنوان أداة يبدأ باسم لاتيني: عزل الاسم بـ <bdi> حتى لا ينزاح ":" قبله في اتجاه RTL */
+function titleHTML(title){var i=String(title).indexOf(": ");if(i<0)return esc(title);
+  var head=title.slice(0,i);
+  if(!/^[A-Za-z0-9 .'\-+]+$/.test(head))return esc(title);
+  return '<bdi dir="ltr">'+esc(head)+'</bdi>: '+esc(title.slice(i+2));}
 function cardHTML(t){
   var fav=state.favs[t.name]?" on":"";
   var inCmp=state.compare.indexOf(t.name)>-1;
@@ -1135,7 +1146,7 @@ function cardHTML(t){
     '<button class="fav'+fav+'" data-fav="'+esc(t.name)+'" aria-label="حفظ '+esc(t.name)+' في المفضلة">❤</button>'+
     '<button class="cmp-btn'+(inCmp?" on":"")+'" data-cmp="'+esc(t.name)+'" aria-pressed="'+inCmp+'">'+(inCmp?"✓ تقارن":"+ قارن")+'</button>'+
     '<div class="app-icon" style="background:linear-gradient(135deg,'+t.c1+','+t.c2+')">'+esc(t.name.charAt(0))+'</div>'+
-    '<h3>'+esc(t.title)+'</h3><div class="cat">'+esc(t.cat)+'</div>'+
+    '<h3>'+titleHTML(t.title)+'</h3><div class="cat">'+esc(t.cat)+'</div>'+
     '<div class="meta-line"><span class="stars" title="قوة الخطة المجانية">'+stars(m.free)+'</span> مجاني • '+m.level+' • هاتف '+m.phone+'</div>'+
     '<div class="badges">'+t.tags.map(function(x){return '<span class="badge">'+esc(x)+'</span>'}).join("")+
     '<span class="badge free">خطة مجانية</span></div>'+
@@ -1262,7 +1273,7 @@ function openTool(name){
   showSheet(
     '<button class="close-x" aria-label="إغلاق">✕</button>'+
     '<div class="app-icon" style="background:linear-gradient(135deg,'+t.c1+','+t.c2+')">'+esc(t.name.charAt(0))+'</div>'+
-    '<h3 id="sheetTitle">'+esc(t.title)+'</h3><div class="cat">'+esc(t.cat)+'</div>'+
+    '<h3 id="sheetTitle">'+titleHTML(t.title)+'</h3><div class="cat">'+esc(t.cat)+'</div>'+
     '<p>'+esc(t.desc)+'</p>'+
     '<div class="badges" style="justify-content:flex-start">'+
       t.tags.map(function(x){return '<span class="badge">'+esc(x)+'</span>'}).join("")+'</div>'+
@@ -1462,7 +1473,7 @@ function renderToday(t,label){
   todayTool=t;
   document.getElementById("todayBox").innerHTML=
     '<span class="t-icon" style="background:linear-gradient(135deg,'+t.c1+','+t.c2+')">'+esc(t.name.charAt(0))+'</span>'+
-    '<div class="t-body"><small>'+label+'</small><h3>'+esc(t.title)+'</h3><p>'+esc(t.desc)+'</p></div>'+
+    '<div class="t-body"><small>'+label+'</small><h3>'+titleHTML(t.title)+'</h3><p>'+esc(t.desc)+'</p></div>'+
     '<button class="btn" id="todayOpen">افتح شرحها</button>'+
     '<button class="btn ghost" id="todayRandom">فاجئني بأداة أخرى</button>';
   document.getElementById("todayOpen").onclick=function(){openTool(t.name);};
@@ -1626,7 +1637,16 @@ function checkLink(){
   if(!raw){box.classList.add("unknown");box.textContent="الصق رابطًا أولًا ثم اضغط تحقق.";return;}
   if(raw.indexOf("@")>-1){
     box.classList.add("warn");
-    box.textContent="⚠ تحذير خطير: الرابط يحتوي على الرمز @ وهي حيلة مشهورة لإخفاء الموقع الحقيقي وسرقة الحسابات! لا تفتحه.";
+    /* ابحث عن العلامة المذكورة قبل @ (وفي النطاق بعدها كاحتياط) لتعرض رابطها الرسمي الآمن مع التحذير */
+    var preAt=raw.split("@")[0].replace(/^https?:\/\//i,"").replace(/^www\./i,"");
+    var postAt=raw.split("@").slice(1).join("@");
+    var hostAfter=hostOf(/^https?:\/\//i.test(postAt)?postAt:"https://"+postAt);
+    var atTokens=(preAt+" "+(hostAfter||"")).toLowerCase().split(/[^a-z]+/).filter(Boolean);
+    var atBrand=null;
+    Object.keys(BRAND_TO_TOOL).forEach(function(w){if(!atBrand)atTokens.forEach(function(tk){if(!atBrand&&(tk===w||tk.indexOf(w)===0))atBrand=w;});});
+    var atTool=atBrand?toolByName(BRAND_TO_TOOL[atBrand]):null;
+    box.innerHTML="⚠ تحذير خطير: الرابط يحتوي على الرمز @ وهي حيلة مشهورة لإخفاء الموقع الحقيقي وسرقة الحسابات! لا تفتحه."+
+      (atTool?'<br><a href="'+esc(atTool.url)+'" target="_blank" rel="noopener">افتح رابط '+esc(atTool.name)+' الرسمي الآمن من هنا ←</a>':"");
     return;
   }
   var isHttp=/^http:\/\//i.test(raw);
