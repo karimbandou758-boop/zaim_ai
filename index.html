@@ -523,6 +523,58 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
 .dev-contact a.dc-wa{background:#16a34a;color:#fff;border-color:#16a34a}
 .dev-contact a.dc-fb{background:#1877f2;color:#fff;border-color:#1877f2}
 @media(max-width:640px){.dev-contact{justify-content:center}}
+
+/* ===== ترقيات إضافية: بطاقات المقالات، فلاتر الجوال، قائمة تحقق سلاسل العمل، أزرار سريعة ===== */
+.card{display:flex;flex-direction:column}
+.card .badges{margin-bottom:10px}
+.card-launch{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 12px;border-radius:11px;background:var(--surface2);border:1px solid var(--line);
+  color:var(--teal2);font-weight:900;font-size:.82rem;text-decoration:none;transition:background .16s,color .16s,border-color .16s}
+.card-launch:hover{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff;border-color:transparent}
+@media(max-width:680px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .filters button{flex:none;scroll-snap-align:start;white-space:nowrap;padding:7px 14px;font-size:.88rem}
+}
+.wf-prog-wrap{display:flex;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+.wf-prog-track{flex:1;min-width:140px;height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.wf-prog-fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--purple));border-radius:999px;transition:width .28s ease}
+.wf-prog-label{font-weight:900;font-size:.85rem;color:var(--purple);white-space:nowrap}
+.step.done{border-color:#22b07d;background:color-mix(in srgb,#22b07d 8%,var(--surface2))}
+.step-check{position:absolute;top:14px;inset-inline-start:14px;width:30px;height:30px;min-height:30px;border-radius:9px;
+  border:1.5px solid var(--line);background:var(--surface);color:transparent;cursor:pointer;display:grid;place-items:center;font-weight:900;font-size:.9rem;transition:all .16s}
+.step-check:hover{border-color:#22b07d}
+.step-check.checked{background:#22b07d;border-color:#22b07d;color:#fff}
+.step .s-icon{margin-top:6px}
+.pb-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pb-actions .copy{flex:1;min-width:160px}
+.pb-quick-links{display:flex;gap:8px;width:100%;margin-top:8px}
+.pb-quick-links a{flex:1;text-align:center;text-decoration:none;padding:9px 10px;border-radius:11px;
+  border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:800;font-size:.86rem;transition:border-color .16s,color .16s}
+.pb-quick-links a:hover{border-color:var(--teal);color:var(--teal2)}
+.articles-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:720px){.articles-grid{grid-template-columns:1fr}}
+.article-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;
+  box-shadow:var(--shadow);text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.article-card:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:var(--shadow2)}
+.article-card .art-kicker{color:var(--purple);font-weight:900;font-size:.82rem}
+.article-card h3{margin:0;font-size:1.18rem;font-weight:900;color:var(--ink)}
+.article-card p{margin:0;color:var(--muted);font-size:.94rem}
+.article-card .art-cta{margin-top:auto;padding-top:8px;color:var(--teal2);font-weight:900;font-size:.92rem}
+.check-result a{display:inline-block;margin-top:6px;font-weight:900;text-decoration:underline;color:inherit}
+.cmp-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cmp-actions .btn{flex:1;min-width:160px}
+@media(max-width:560px){
+  .nav-links a[href="#secrets"]{display:none}
+  .nav-links a{padding:6px 8px;font-size:.82rem}
+  .to-top{width:42px;height:42px;font-size:1.05rem;inset-inline-end:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(max-width:680px){
+  .card{padding:52px 11px 14px}
+  .card .app-icon{width:62px;height:62px;font-size:1.65rem;border-radius:17px;margin-bottom:10px}
+  .fav{width:32px;height:32px;min-height:32px;font-size:.9rem;top:9px;inset-inline-start:9px;border-radius:9px}
+  .cmp-btn{min-height:30px;padding:3px 9px;font-size:.72rem;top:10px;inset-inline-end:9px}
+  .card-launch{font-size:.78rem;padding:7px 8px}
+}
 </style>
 </head>
 <body id="top">
@@ -572,7 +624,7 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
     </div>
     <div class="hero-stats">
       <div class="hstat"><b id="statTools">59</b><span>أداة وتطبيق</span></div>
-      <div class="hstat"><b>4</b><span>سلاسل عمل</span></div>
+      <div class="hstat"><b id="statWorkflows">6</b><span>سلاسل عمل</span></div>
       <div class="hstat"><b>8</b><span>حيل مخفية</span></div>
       <div class="hstat"><b>100%</b><span>روابط رسمية</span></div>
     </div>
@@ -667,19 +719,23 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
     <div class="empty" id="empty"><h3>لا توجد أداة مطابقة</h3>
       <p>جرّب كلمة أخرى مثل: فيديو، صورة، صوت، عرض تقديمي.</p>
       <button type="button" class="btn ghost" id="resetFiltersBtn">عرض كل الأدوات</button></div>
-    <p class="note">حدود الخطط المجانية كما رُوجعت في ديسمبر 2026، وقد تتغير من الشركة — تأكد دائمًا من صفحة الأداة الرسمية قبل أي دفع.</p>
+    <p class="note">حدود الخطط المجانية كما رُوجعت في يناير 2027، وقد تتغير من الشركة — تأكد دائمًا من صفحة الأداة الرسمية قبل أي دفع.</p>
   </section>
 
   <section id="workflows">
     <div class="sec-head">
       <div><span class="kicker">ميزة جديدة</span>
         <h2>سلاسل عمل جاهزة خطوة بخطوة <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2>
-        <p>المحترفون لا يستعملون أداة واحدة، بل سلسلة أدوات. اختر هدفك واتبع الخطوات بالترتيب — اضغط أي خطوة لفتح شرح أداتها.</p></div>
-      <span class="sec-chip">4 سلاسل</span>
+        <p>المحترفون لا يستعملون أداة واحدة، بل سلسلة أدوات. اختر هدفك، اضغط علامة ✓ لتتبع تقدّمك، واضغط أي خطوة لفتح شرح أداتها.</p></div>
+      <span class="sec-chip" id="wfChipCount">6 سلاسل</span>
     </div>
     <div class="panel">
       <div class="wf-tabs" id="wfTabs" role="group" aria-label="اختر سلسلة العمل"></div>
       <p class="wf-desc" id="wfDesc"></p>
+      <div class="wf-prog-wrap" id="wfProgWrap">
+        <div class="wf-prog-track"><div class="wf-prog-fill" id="wfProgFill"></div></div>
+        <span class="wf-prog-label" id="wfProgLabel">0 / 4 خطوات مكتملة</span>
+      </div>
       <div class="wf-steps" id="wfSteps"></div>
       <p style="margin:18px 0 0"><button class="btn ghost" id="wfCopy">انسخ قائمة الخطوات</button></p>
     </div>
@@ -737,14 +793,24 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
     <div class="lab-grid">
       <div class="panel">
         <h3 style="margin:0 0 16px;font-weight:900">صانع البرومبت</h3>
-        <div class="field"><label for="pbType">نوع المحتوى</label>
-          <select id="pbType">
-            <option value="short">سكربت شورت قصة</option>
-            <option value="ad">إعلان منتج</option>
-            <option value="image">وصف صورة</option>
-            <option value="article">مقال أو منشور</option>
-            <option value="lesson">شرح درس</option>
-          </select></div>
+        <div class="field-row">
+          <div class="field"><label for="pbType">نوع المحتوى</label>
+            <select id="pbType">
+              <option value="short">سكربت شورت قصة</option>
+              <option value="ad">إعلان منتج</option>
+              <option value="image">وصف صورة</option>
+              <option value="article">مقال أو منشور</option>
+              <option value="lesson">شرح درس</option>
+              <option value="website">موقع أو تطبيق ويب</option>
+              <option value="youtube">تعليق صوتي / يوتيوب</option>
+            </select></div>
+          <div class="field"><label for="pbLang">اللغة / اللهجة</label>
+            <select id="pbLang">
+              <option value="ar">العربية الفصحى</option>
+              <option value="dz">الدارجة الجزائرية</option>
+              <option value="en">الإنجليزية (English)</option>
+            </select></div>
+        </div>
         <div class="field"><label for="pbTopic">الموضوع</label>
           <input id="pbTopic" type="text" placeholder="مثال: حارس خان يكتشف خاتمًا مسروقًا"></div>
         <div class="field-row">
@@ -757,7 +823,13 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
             </select></div>
         </div>
         <div class="out-box" id="pbOut" aria-live="polite"></div>
-        <button class="copy" id="pbCopy">انسخ البرومبت الجاهز</button>
+        <div class="pb-actions">
+          <button class="copy" id="pbCopy">انسخ البرومبت الجاهز</button>
+          <div class="pb-quick-links">
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener" id="pbOpenChatGPT">نسخ وفتح ChatGPT ↗</a>
+            <a href="https://gemini.google.com" target="_blank" rel="noopener" id="pbOpenGemini">نسخ وفتح Gemini ↗</a>
+          </div>
+        </div>
       </div>
       <div class="panel">
         <h3 style="margin:0 0 16px;font-weight:900">كاشف الروابط المزيفة</h3>
@@ -781,16 +853,37 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
     <div class="pgrid" id="prompts"></div>
   </section>
 
+  <section id="articles">
+    <div class="sec-head">
+      <div><span class="kicker">مقالات زعيم AI</span>
+        <h2>أدلة عملية تبدأ بها اليوم <svg class="wave" width="64" height="14" viewBox="0 0 64 14" fill="none" aria-hidden="true"><path d="M2 8c6-7 12-7 18 0s12 7 18 0 12-7 18 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h2>
+        <p>شروحات مختصرة بدون تعقيد لتتعلم كيف تستعمل أقوى الأدوات المجانية من هاتفك.</p></div>
+      <span class="sec-chip">قراءة 4 دقائق</span>
+    </div>
+    <div class="articles-grid">
+      <a class="article-card" href="articles/article-1.html">
+        <span class="art-kicker">📖 المقال الأول · للمبتدئين</span>
+        <h3>أفضل 5 أدوات ذكاء اصطناعي مجانية تبدأ بها في 2027</h3>
+        <p>دليل عملي لـ ChatGPT وGemini وCanva وCapCut وElevenLabs — ماذا تفعل كل أداة وكيف تستعملها من هاتفك.</p>
+        <span class="art-cta">اقرأ المقال كاملاً ←</span>
+      </a>
+      <a class="article-card" href="articles/article-2.html">
+        <span class="art-kicker">🎬 المقال الثاني · لصنّاع المحتوى</span>
+        <h3>أفضل 5 أدوات فيديو بالذكاء الاصطناعي مجانًا في 2027</h3>
+        <p>قارن Hailuo AI وRunway وKling AI وGoogle Flow وCapCut واصنع أول شورت احترافي في 10 دقائق.</p>
+        <span class="art-cta">اقرأ المقال كاملاً ←</span>
+      </a>
+    </div>
+  </section>
+
   <section id="about">
     <div class="about">
       <span style="color:var(--purple);font-weight:900">عن الموقع</span>
       <h2>ما هو زعيم AI؟</h2>
       <p>زعيم AI دليل عربي مستقل لأدوات وتطبيقات الذكاء الاصطناعي. نجرّب الأدوات ونختار الأقوى والأسهل على الهاتف، ونشرح كل أداة بلغة بسيطة: ماذا تفعل، ما حدّها المجاني، ولمن تصلح، مع رابطها الرسمي فقط.</p>
       <p>هدفنا أن يصل أي مستخدم عربي إلى الأداة الصحيحة في ثوانٍ، دون ضياع بين المواقع المزيفة أو الوعود المبالغ فيها. لهذا أضفنا ما لا تجده في الأدلة العادية: مساعد اختيار في 3 أسئلة، مقارنة فورية بين الأدوات، سلاسل عمل خطوة بخطوة، حيلًا مخفية داخل الأدوات، وكاشفًا للروابط المزيفة.</p>
-      <p style="margin-top:16px"><a href="articles/article-1.html" style="color:var(--teal2);font-weight:900;text-decoration:none">📖 اقرأ أول مقال: أفضل 5 أدوات ذكاء اصطناعي مجانية تبدأ بها في 2027 ←</a></p>
-      <p style="margin-top:8px"><a href="articles/article-2.html" style="color:var(--teal2);font-weight:900;text-decoration:none">🎬 اقرأ المقال الثاني: أفضل 5 أدوات فيديو بالذكاء الاصطناعي مجانًا في 2027 ←</a></p>
       <div class="about-founder">
-        <img src="assets/avatar.webp" width="58" height="58" loading="lazy" decoding="async" alt="بندو كريم، مؤسس ومطوّر موقع زعيم AI" width="58" height="58" loading="lazy">
+        <img src="assets/avatar.webp" width="58" height="58" loading="lazy" decoding="async" alt="بندو كريم، مؤسس ومطوّر موقع زعيم AI">
         <div><b>بندو كريم</b><span>مؤسس ومطوّر موقع «زعيم AI»</span></div>
         <a href="#developer">مطوّر الموقع ↑</a>
       </div>
@@ -836,9 +929,8 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
     <a href="#workflows">سلاسل العمل</a>
     <a href="#secrets">الحيل المخفية</a>
     <a href="#lab">صانع البرومبت وكاشف الروابط</a>
+    <a href="#articles">المقالات</a>
     <a href="#about">عن الموقع</a>
-    <a href="articles/article-1.html">مقالات الموقع</a>
-    <a href="articles/article-2.html">أدوات الفيديو بالذكاء الاصطناعي</a>
     <a href="#developer">مطوّر الموقع</a>
     <a href="privacy.html">سياسة الخصوصية</a>
     <a href="terms.html">اتفاقية الاستخدام</a>
@@ -851,7 +943,7 @@ body.has-compare .toast{bottom:calc(96px + max(env(safe-area-inset-bottom,0px),v
       <a class="wa" href="https://wa.me/213561232801" target="_blank" rel="noopener">WhatsApp</a>
     </span>
   </div>
-  <p class="note">الروابط تقود إلى المواقع الرسمية للأدوات. حدود الخطط المجانية رُوجعت في ديسمبر 2026 وقد تتغير.</p>
+  <p class="note">الروابط تقود إلى المواقع الرسمية للأدوات. حدود الخطط المجانية رُوجعت في يناير 2027 وقد تتغير.</p>
 </div></footer>
 
 <div class="compare-bar" id="compareBar" aria-live="polite">
@@ -1022,9 +1114,19 @@ var WORKFLOWS=[
  steps:[["ChatGPT","اكتب كلمات أغنية قصيرة بقافية سهلة"],
         ["Suno","حوّل الكلمات إلى أغنية بالغناء والموسيقى"],
         ["Ideogram","صمّم غلاف الأغنية بعنوان واضح"],
-        ["CapCut","اجمع الأغنية والغلاف في فيديو للنشر"]]}
+        ["CapCut","اجمع الأغنية والغلاف في فيديو للنشر"]]},
+{id:"website",title:"موقع أو تطبيق",desc:"ابنِ موقعًا أو تطبيقًا كاملًا من وصف نصي بلا كتابة كود معقد.",
+ steps:[["ChatGPT","صِف فكرة الموقع والأقسام المطلوبة بوضوح"],
+        ["Google AI Studio","أنشئ نسخة أولية تفاعلية وجرّبها فورًا"],
+        ["Lovable","صمّم الواجهة وانشر الموقع برابط مباشر"],
+        ["OpenCode","طوّر وعدّل الكود مجانًا إن أردت مزايا إضافية"]]},
+{id:"podcast",title:"ملخص وبودكاست",desc:"حوّل أي كتاب أو PDF طويل إلى تلخيص صوتي وملاحظات سريعة.",
+ steps:[["Gemini Notebook","ارفع الكتاب وولّد ملخصًا صوتيًا حواريًا"],
+        ["DeepL","ترجم المقاطع الإنجليزية الصعبة بدقة عالية"],
+        ["Perplexity","تحقق من المعلومات وأضف مصادر حديثة"],
+        ["Gamma","اصنع شرائح ملخصة للمراجعة السريعة"]]}
 ];
-function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 function cardHTML(t){
   var fav=state.favs[t.name]?" on":"";
   var inCmp=state.compare.indexOf(t.name)>-1;
@@ -1036,7 +1138,8 @@ function cardHTML(t){
     '<h3>'+esc(t.title)+'</h3><div class="cat">'+esc(t.cat)+'</div>'+
     '<div class="meta-line"><span class="stars" title="قوة الخطة المجانية">'+stars(m.free)+'</span> مجاني • '+m.level+' • هاتف '+m.phone+'</div>'+
     '<div class="badges">'+t.tags.map(function(x){return '<span class="badge">'+esc(x)+'</span>'}).join("")+
-    '<span class="badge free">خطة مجانية</span></div></article>';
+    '<span class="badge free">خطة مجانية</span></div>'+
+    '<a class="card-launch" href="'+esc(t.url)+'" target="_blank" rel="noopener" data-launch="1">افتح الرسمي ↗</a></article>';
 }
 function bindCards(scope){
   scope.querySelectorAll("[data-fav]").forEach(function(b){
@@ -1045,6 +1148,9 @@ function bindCards(scope){
   });
   scope.querySelectorAll("[data-cmp]").forEach(function(b){
     b.onclick=function(e){e.stopPropagation();toggleCompare(b.getAttribute("data-cmp"));};
+  });
+  scope.querySelectorAll("[data-launch]").forEach(function(a){
+    a.onclick=function(e){e.stopPropagation();};
   });
   scope.querySelectorAll("[data-open]").forEach(function(c){
     function open(){openTool(c.getAttribute("data-open"))}
@@ -1078,22 +1184,30 @@ CATS.forEach(function(c){
     render();};
   filtersEl.appendChild(b);
 });
-/* بحث يفهم العربية والدارجة: يوحّد الهمزات والتاء المربوطة ويفهم مرادفات مثل «تصاور» و«شورت» */
+/* بحث يفهم العربية والدارجة ومتعدد الكلمات */
 function norm(s){return String(s).toLowerCase()
   .replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
   .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ـ/g,"");}
 var SYN={"تصاور":"صوره","تصويره":"صوره","صور":"صوره","شورت":"فيديو","شورتات":"فيديو",
   "ريلز":"فيديو","فيديوهات":"فيديو","اغنيه":"موسيقى","غنيه":"موسيقى","اغاني":"موسيقى",
-  "صوتيات":"صوت","ترجمه":"ترجمه","مونتاج":"مونتاج","بوربوينت":"عرض","شرائح":"عرض",
-  "لوغو":"شعار","هويه":"تصميم","مذاكره":"دراسه","دروس":"دراسه"};
+  "صوتيات":"صوت","ترجمه":"ترجمه","مونتاج":"مونتاج","بوربوينت":"عرض","بريزونطاسيون":"عرض",
+  "شرائح":"عرض","لوغو":"شعار","هويه":"تصميم","مذاكره":"دراسه","دروس":"دراسه",
+  "باطل":"مجاني","بلاش":"مجاني","فابور":"مجاني","مجانا":"مجاني","سيت":"موقع",
+  "تطبيقات":"تطبيق","كود":"برمجه","اوديو":"صوت","فويس":"صوت","دبلجه":"دبلجه","تلخيص":"تلخيص"};
 function render(){
-  var q=norm(state.q.trim());
+  var rawQ=norm(state.q.trim());
+  var tokens=rawQ?rawQ.split(/\s+/).filter(Boolean):[];
   var list=TOOLS.filter(function(t){
     if(state.cat==="❤ المفضلة"&&!state.favs[t.name])return false;
     if(state.cat!=="الكل"&&state.cat!=="❤ المفضلة"&&t.cat!==state.cat)return false;
-    if(q){var hay=norm(t.name+" "+t.title+" "+t.cat+" "+t.desc+" "+t.kw+" "+t.tags.join(" ")+" مجاني خطة مجانية "+meta(t).best);
-      var alt=SYN[q]?norm(SYN[q]):null;
-      if(hay.indexOf(q)===-1&&(!alt||hay.indexOf(alt)===-1))return false;}
+    if(tokens.length){
+      var hay=norm(t.name+" "+t.title+" "+t.cat+" "+t.desc+" "+t.kw+" "+t.tags.join(" ")+" مجاني خطة مجانية "+meta(t).best);
+      var allMatch=tokens.every(function(tok){
+        var alt=SYN[tok]?norm(SYN[tok]):null;
+        return hay.indexOf(tok)>-1||(alt&&hay.indexOf(alt)>-1);
+      });
+      if(!allMatch)return false;
+    }
     return true;
   });
   if(state.sort==="free")list.sort(function(a,b){return meta(b).free-meta(a).free});
@@ -1116,6 +1230,10 @@ function renderLatest(){
 }
 render();renderLatest();
 document.getElementById("statTools").textContent=TOOLS.length;
+var statWf=document.getElementById("statWorkflows");
+if(statWf)statWf.textContent=WORKFLOWS.length;
+var wfChip=document.getElementById("wfChipCount");
+if(wfChip)wfChip.textContent=WORKFLOWS.length+" سلاسل";
 var input=document.getElementById("searchInput");
 input.addEventListener("input",function(){state.q=input.value;render();});
 document.getElementById("searchForm").addEventListener("submit",function(e){
@@ -1133,9 +1251,9 @@ document.querySelectorAll(".quick button[data-q]").forEach(function(b){
 });
 var modal=document.getElementById("modal"),sheet=document.getElementById("sheet");
 function showSheet(html,wide){sheet.innerHTML=html;sheet.classList.toggle("wide",!!wide);
-  modal.classList.add("show");
-  sheet.querySelector(".close-x").onclick=closeSheet;}
-function closeSheet(){modal.classList.remove("show")}
+  modal.classList.add("show");document.body.style.overflow="hidden";
+  var cx=sheet.querySelector(".close-x");if(cx)cx.onclick=closeSheet;}
+function closeSheet(){modal.classList.remove("show");document.body.style.overflow="";}
 modal.addEventListener("click",function(e){if(e.target===modal)closeSheet();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet();});
 function openTool(name){
@@ -1224,6 +1342,8 @@ document.getElementById("sortSel").addEventListener("change",function(e){
 });
 
 /* --- مقارنة حتى 3 أدوات --- */
+function saveCompare(){try{localStorage.setItem("zaim_compare",JSON.stringify(state.compare));}catch(e){}}
+try{var _sc=JSON.parse(localStorage.getItem("zaim_compare")||"[]");if(Array.isArray(_sc))state.compare=_sc.filter(function(n){return TOOLS.some(function(t){return t.name===n});}).slice(0,3);}catch(e){}
 function toggleCompare(name){
   var i=state.compare.indexOf(name);
   if(i>-1)state.compare.splice(i,1);
@@ -1234,7 +1354,7 @@ function toggleCompare(name){
     setTimeout(updateCompareBar,2400);return;
   }
   else state.compare.push(name);
-  updateCompareBar();refreshCards();
+  saveCompare();updateCompareBar();refreshCards();
 }
 function updateCompareBar(){
   var bar=document.getElementById("compareBar");
@@ -1244,7 +1364,7 @@ function updateCompareBar(){
     state.compare.length?("تقارن: "+state.compare.join(" × ")+" ("+state.compare.length+"/3)"):"";
 }
 document.getElementById("compareClear").onclick=function(){
-  state.compare=[];updateCompareBar();refreshCards();};
+  state.compare=[];saveCompare();updateCompareBar();refreshCards();};
 document.getElementById("compareOpen").onclick=function(){
   if(state.compare.length<2){
     showSheet('<button class="close-x" aria-label="إغلاق">✕</button>'+
@@ -1253,15 +1373,15 @@ document.getElementById("compareOpen").onclick=function(){
     return;
   }
   var list=state.compare.map(function(n){
-    var f=null;TOOLS.forEach(function(t){if(t.name===n)f=t});return f;});
+    var f=null;TOOLS.forEach(function(t){if(t.name===n)f=t});return f;}).filter(Boolean);
   var rows=[
-    ["القسم",function(t){return t.cat}],
-    ["الأفضل لـ",function(t){return meta(t).best}],
-    ["الخطة المجانية",function(t){return t.free}],
+    ["القسم",function(t){return esc(t.cat)}],
+    ["الأفضل لـ",function(t){return esc(meta(t).best)}],
+    ["الخطة المجانية",function(t){return esc(t.free)}],
     ["قوة المجاني",function(t){return '<span class="stars">'+stars(meta(t).free)+'</span>'}],
-    ["المستوى",function(t){return meta(t).level}],
-    ["تجربة الهاتف",function(t){return meta(t).phone}],
-    ["الرابط الرسمي",function(t){return '<a href="'+t.url+'" target="_blank" rel="noopener" style="color:var(--teal2);font-weight:900">افتح '+esc(t.name)+' ←</a>'}]
+    ["المستوى",function(t){return esc(meta(t).level)}],
+    ["تجربة الهاتف",function(t){return esc(meta(t).phone)}],
+    ["الرابط الرسمي",function(t){return '<a href="'+esc(t.url)+'" target="_blank" rel="noopener" style="color:var(--teal2);font-weight:900">افتح '+esc(t.name)+' ←</a>'}]
   ];
   var cols="86px repeat("+list.length+",1fr)";
   var html='<button class="close-x" aria-label="إغلاق">✕</button>'+
@@ -1274,9 +1394,20 @@ document.getElementById("compareOpen").onclick=function(){
     html+='<div class="cmp-label">'+r[0]+'</div>'+
       list.map(function(t){return '<div>'+r[1](t)+'</div>'}).join("");
   });
-  html+='</div>';
+  html+='</div><div class="cmp-actions"><button type="button" class="btn" id="copyCompareBtn">نسخ ملخص المقارنة</button><button type="button" class="btn ghost" id="clearCompareModalBtn">مسح المقارنة</button></div>';
   showSheet(html,true);
+  var ccBtn=document.getElementById("copyCompareBtn");
+  if(ccBtn)ccBtn.onclick=function(){
+    var txt="مقارنة أدوات من موقع زعيم AI:\n"+list.map(function(t){
+      var m=meta(t);
+      return "• "+t.name+" ("+t.cat+") — الأفضل لـ: "+m.best+" | المجاني: "+t.free+" | المستوى: "+m.level+" | الهاتف: "+m.phone+" | "+t.url;
+    }).join("\n");
+    copyText(txt,ccBtn,"✓ نُسخت المقارنة!");
+  };
+  var cmClr=document.getElementById("clearCompareModalBtn");
+  if(cmClr)cmClr.onclick=function(){state.compare=[];saveCompare();updateCompareBar();refreshCards();closeSheet();};
 };
+updateCompareBar();
 
 /* --- مساعد اختيار الأداة --- */
 var FINDER={goal:"فيديو",level:"مبتدئ",priority:"مجاني"};
@@ -1343,9 +1474,21 @@ function renderToday(t,label){
 }
 renderToday(TOOLS[Math.floor(Date.now()/86400000)%TOOLS.length],"أداة اليوم — جرّبها قبل غيرها");
 
-/* --- سلاسل العمل --- */
+/* --- سلاسل العمل التفاعلية مع تتبع التقدّم --- */
 var wfCurrent=WORKFLOWS[0];
+var wfDone={};try{wfDone=JSON.parse(localStorage.getItem("zaim_wf_done")||"{}")||{};}catch(e){}
+function saveWfDone(){try{localStorage.setItem("zaim_wf_done",JSON.stringify(wfDone));}catch(e){}}
 function toolByName(n){var f=null;TOOLS.forEach(function(t){if(t.name===n)f=t});return f}
+function updateWfProgress(wf){
+  var doneCount=0;
+  wf.steps.forEach(function(_,i){if(wfDone[wf.id+":"+i])doneCount++;});
+  var total=wf.steps.length;
+  var pct=total?Math.round((doneCount/total)*100):0;
+  var fill=document.getElementById("wfProgFill");
+  var lbl=document.getElementById("wfProgLabel");
+  if(fill)fill.style.width=pct+"%";
+  if(lbl)lbl.textContent=(doneCount===total?"✓ اكتملت السلسلة! ":"")+doneCount+" / "+total+" خطوات مكتملة";
+}
 function renderWorkflow(wf){
   wfCurrent=wf;
   document.querySelectorAll("#wfTabs .opt").forEach(function(b){
@@ -1354,12 +1497,26 @@ function renderWorkflow(wf){
   var steps=document.getElementById("wfSteps");
   steps.innerHTML=wf.steps.map(function(s,i){
     var t=toolByName(s[0]);
-    return '<article class="step" data-open="'+esc(t.name)+'" tabindex="0" role="button" aria-label="شرح '+esc(t.name)+'">'+
+    if(!t)return "";
+    var key=wf.id+":"+i;
+    var isDone=!!wfDone[key];
+    return '<article class="step'+(isDone?" done":"")+'" data-open="'+esc(t.name)+'" tabindex="0" role="button" aria-label="شرح '+esc(t.name)+'">'+
+      '<button type="button" class="step-check'+(isDone?" checked":"")+'" data-wfkey="'+esc(key)+'" aria-label="تحديد الخطوة كمكتملة" aria-pressed="'+isDone+'">✓</button>'+
       '<span class="s-num">'+(i+1)+'</span>'+
       '<span class="s-icon" style="background:linear-gradient(135deg,'+t.c1+','+t.c2+')">'+esc(t.name.charAt(0))+'</span>'+
       '<h3>'+esc(t.name)+'</h3><p>'+esc(s[1])+'</p></article>';
   }).join("");
+  steps.querySelectorAll("[data-wfkey]").forEach(function(btn){
+    btn.onclick=function(e){
+      e.stopPropagation();
+      var k=btn.getAttribute("data-wfkey");
+      if(wfDone[k])delete wfDone[k];else{wfDone[k]=true;showToast("✓ خطوة مكتملة!");}
+      saveWfDone();
+      renderWorkflow(wf);
+    };
+  });
   bindCards(steps);
+  updateWfProgress(wf);
 }
 var wfTabs=document.getElementById("wfTabs");
 WORKFLOWS.forEach(function(wf){
@@ -1375,51 +1532,104 @@ document.getElementById("wfCopy").onclick=function(){
   copyText(text,this,"✓ نُسخت الخطوات!");
 };
 
-/* --- صانع البرومبت --- */
+/* --- صانع البرومبت المطوّر --- */
 function buildPrompt(){
   var type=document.getElementById("pbType").value;
+  var langEl=document.getElementById("pbLang");
+  var lang=langEl?langEl.value:"ar";
+  var langNote=lang==="dz"?" بالدارجة الجزائرية البسيطة والطبيعية":lang==="en"?" باللغة الإنجليزية (English)":" باللغة العربية الفصحى السلسة";
   var topic=document.getElementById("pbTopic").value.trim()||"[اكتب موضوعك هنا]";
   var aud=document.getElementById("pbAudience").value.trim()||"جمهور عربي عام";
   var style=document.getElementById("pbStyle").value;
   var T={
-    short:"اكتب سكربت شورت 35 ثانية عن: "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
+    short:"اكتب سكربت شورت 35 ثانية"+langNote+" عن: "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
       ". ابدأ بهوك صادم في أول 3 ثوانٍ، تصعيد سريع، ونهاية بمفاجأة ذكية. قسّمه إلى 6 مشاهد، ولكل مشهد: جملة التعليق الصوتي + وصف الصورة بالإنجليزية.",
-    ad:"اكتب إعلانًا قصيرًا يبيع: "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
+    ad:"اكتب إعلانًا قصيرًا يبيع"+langNote+": "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
       ". ابدأ بمشكلة الزبون، اعرض الحل في سطرين، اذكر فائدة واحدة قوية، واختم بدعوة واحدة واضحة للشراء. بلا مبالغة وبلا وعود كاذبة.",
     image:"صِف لي صورة احترافية عن: "+topic+"، موجهة لـ"+aud+"، بأسلوب "+style+
       ". أعطني البرومبت بالإنجليزية جاهزًا للصق في مولّد صور، مع تحديد الإضاءة وزاوية الكاميرا والألوان، وبدون أي نص داخل الصورة.",
-    article:"اكتب منشورًا/مقالًا قصيرًا عن: "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
+    article:"اكتب منشورًا/مقالًا قصيرًا"+langNote+" عن: "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
       ". عنوان يجذب النقر، مقدمة بسؤال أو موقف، 3 نقاط عملية بأمثلة، وخاتمة بسؤال يدعو للتعليق.",
-    lesson:"اشرح درس: "+topic+" لطالب من "+aud+"، بأسلوب "+style+
-      ". ابدأ بمثال من الحياة اليومية، ثم القاعدة ببساطة، ثم مثال محلول خطوة بخطوة، واختم بـ3 أسئلة تدريبية مع حلولها."
+    lesson:"اشرح درس"+langNote+": "+topic+" لطالب من "+aud+"، بأسلوب "+style+
+      ". ابدأ بمثال من الحياة اليومية، ثم القاعدة ببساطة، ثم مثال محلول خطوة بخطوة، واختم بـ3 أسئلة تدريبية مع حلولها.",
+    website:"ابنِ صفحة موقع كاملة"+langNote+" (HTML وCSS وJavaScript في ملف واحد متجاوب مع الهاتف) حول: "+topic+
+      ". الجمهور: "+aud+". الأسلوب البصري: "+style+". أضف عنوانًا رئيسيًا قويًا، عرض المزايا، آراء الزبائن، وزر تواصل مباشر.",
+    youtube:"اكتب نص تعليق صوتي لفيديو يوتيوب مدته 3 دقائق"+langNote+" عن: "+topic+". الجمهور: "+aud+". الأسلوب: "+style+
+      ". قسّمه إلى: خطّاف افتتاحي (15 ثانية)، مقدمة مشوّقة، 3 محاور سريعة، وخاتمة تدعو للاشتراك والتعليق."
   };
-  document.getElementById("pbOut").textContent=T[type];
-  return T[type];
+  var out=T[type]||T.short;
+  document.getElementById("pbOut").textContent=out;
+  return out;
 }
-["pbType","pbTopic","pbAudience","pbStyle"].forEach(function(id){
-  document.getElementById(id).addEventListener("input",buildPrompt);
-  document.getElementById(id).addEventListener("change",buildPrompt);
+["pbType","pbLang","pbTopic","pbAudience","pbStyle"].forEach(function(id){
+  var el=document.getElementById(id);if(!el)return;
+  el.addEventListener("input",buildPrompt);
+  el.addEventListener("change",buildPrompt);
 });
 buildPrompt();
 document.getElementById("pbCopy").onclick=function(){
   copyText(buildPrompt(),this,"✓ تم النسخ! الصقه في أداتك");};
+["pbOpenChatGPT","pbOpenGemini"].forEach(function(id){
+  var a=document.getElementById(id);if(!a)return;
+  a.addEventListener("click",function(){
+    var txt=buildPrompt();
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(function(){});}
+    showToast("✓ نُسخ البرومبت — الصقه مباشرة في الصفحة الجديدة");
+  });
+});
 
-/* --- كاشف الروابط المزيفة --- */
+/* --- كاشف الروابط المزيفة (مُحسّن بدون إنذارات خاطئة) --- */
 function hostOf(url){
   try{return new URL(url).hostname.toLowerCase().replace(/^www\./,"");}catch(e){return null}
 }
 var OFFICIAL={};
 TOOLS.forEach(function(t){var h=hostOf(t.url);if(h)OFFICIAL[h]=t.name;});
-var BRAND_WORDS=["chatgpt","gemini","claude","deepseek","copilot","grok","perplexity",
-  "deepl","quillbot","leonardo","ideogram","canva","gamma","firefly","photopea",
-  "kling","runway","luma","hailuo","capcut","heygen","elevenlabs","suno","udio","notebooklm",
-  "antigravity","kimi","duckai","zapier","clipchamp","runable","manus","fishaudio",
-  "agentrouter","speechmatics","assemblyai","nvidia","vaaya"];
+// إضافة النطاقات الرسمية الجذرية حتى لا تُتهم الروابط الحقيقية بأنها مزيفة (مثل elevenlabs.io)
+var OFFICIAL_ROOTS={
+  "elevenlabs.io":"ElevenLabs",
+  "openai.com":"ChatGPT",
+  "anthropic.com":"Claude",
+  "deepseek.com":"DeepSeek",
+  "google.com":"Google",
+  "microsoft.com":"Microsoft",
+  "groq.com":"Groq",
+  "cloudflare.com":"Cloudflare Workers AI",
+  "cohere.com":"Cohere",
+  "mistral.ai":"Mistral Vibe",
+  "nvidia.com":"NVIDIA NIM",
+  "capcut.com":"CapCut",
+  "fish.audio":"Fish Audio",
+  "adobe.com":"Adobe Firefly",
+  "x.ai":"Grok",
+  "notebooklm.google.com":"Gemini Notebook"
+};
+Object.keys(OFFICIAL_ROOTS).forEach(function(k){if(!OFFICIAL[k])OFFICIAL[k]=OFFICIAL_ROOTS[k];});
+var BRAND_TO_TOOL={
+  "chatgpt":"ChatGPT","openai":"ChatGPT","gemini":"Gemini","claude":"Claude","anthropic":"Claude",
+  "deepseek":"DeepSeek","copilot":"Copilot","grok":"Grok","perplexity":"Perplexity",
+  "deepl":"DeepL","quillbot":"QuillBot","leonardo":"Leonardo AI","ideogram":"Ideogram",
+  "canva":"Canva","gamma":"Gamma","firefly":"Firefly","photopea":"Photopea","photoroom":"Photoroom",
+  "kling":"Kling AI","runway":"Runway","luma":"Luma Dream Machine","hailuo":"Hailuo AI",
+  "capcut":"CapCut","heygen":"HeyGen","elevenlabs":"ElevenLabs","suno":"Suno","udio":"Udio",
+  "notebooklm":"Gemini Notebook","antigravity":"Google Antigravity Mobile","kimi":"Kimi K3.2 Flash",
+  "duckai":"Duck.ai","zapier":"Zapier Next Gen Zaps","clipchamp":"Microsoft Clipchamp",
+  "runable":"Runable","manus":"Manus","fishaudio":"Fish Audio","agentrouter":"AgentRouter",
+  "speechmatics":"Speechmatics","assemblyai":"AssemblyAI","nvidia":"NVIDIA NIM","vaaya":"Vaaya",
+  "lovable":"Lovable","otter":"Otter.ai","mistral":"Mistral Vibe","openrouter":"OpenRouter",
+  "groq":"Groq","cloudflare":"Cloudflare Workers AI","deepgram":"Deepgram","cohere":"Cohere",
+  "pollinations":"Pollinations","krea":"Krea","dreamina":"Dreamina","opencode":"OpenCode"
+};
 function checkLink(){
   var raw=document.getElementById("checkInput").value.trim();
   var box=document.getElementById("checkResult");
   box.className="check-result show";
   if(!raw){box.classList.add("unknown");box.textContent="الصق رابطًا أولًا ثم اضغط تحقق.";return;}
+  if(raw.indexOf("@")>-1){
+    box.classList.add("warn");
+    box.textContent="⚠ تحذير خطير: الرابط يحتوي على الرمز @ وهي حيلة مشهورة لإخفاء الموقع الحقيقي وسرقة الحسابات! لا تفتحه.";
+    return;
+  }
+  var isHttp=/^http:\/\//i.test(raw);
   var url=/^https?:\/\//i.test(raw)?raw:"https://"+raw;
   var host=hostOf(url);
   if(!host||host.indexOf(".")===-1){
@@ -1432,14 +1642,18 @@ function checkLink(){
     if(host===h||host.slice(-(h.length+1))==="."+h)officialName=OFFICIAL[h];});
   if(officialName){
     box.classList.add("ok");
-    box.textContent="✓ رابط رسمي: النطاق "+host+" هو موقع "+officialName+" الرسمي في دليلنا. يمكنك تسجيل الدخول فيه.";
+    box.innerHTML="✓ رابط رسمي: النطاق <b>"+esc(host)+"</b> تابع لموقع <b>"+esc(officialName)+"</b> الرسمي."+
+      (isHttp?" (ملاحظة: يفضّل استعمال https:// بدل http://).":" يمكنك تسجيل الدخول بأمان.");
     return;
   }
-  var brand=null;
-  BRAND_WORDS.forEach(function(w){if(host.replace(/[^a-z]/g,"").indexOf(w)>-1)brand=w;});
-  if(brand){
+  var compact=host.replace(/[^a-z]/g,"");
+  var matchedBrand=null;
+  Object.keys(BRAND_TO_TOOL).forEach(function(w){if(!matchedBrand&&compact.indexOf(w)>-1)matchedBrand=w;});
+  if(matchedBrand){
+    var realTool=toolByName(BRAND_TO_TOOL[matchedBrand]);
     box.classList.add("warn");
-    box.textContent="⚠ تحذير: النطاق "+host+" يحمل اسم «"+brand+"» لكنه ليس النطاق الرسمي. هذا أسلوب المواقع المزيفة لسرقة الحسابات — لا تدخل كلمة مرورك، وافتح الأداة من رابطها في دليلنا.";
+    box.innerHTML="⚠ تحذير: النطاق <b>"+esc(host)+"</b> يحمل اسم «"+esc(matchedBrand)+"» لكنه ليس النطاق الرسمي! لا تدخل كلمة مرورك فيه."+
+      (realTool?'<br><a href="'+esc(realTool.url)+'" target="_blank" rel="noopener">افتح رابط '+esc(realTool.name)+' الرسمي الآمن من هنا ←</a>':"");
     return;
   }
   box.classList.add("unknown");
